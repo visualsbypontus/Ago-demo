@@ -1,7 +1,7 @@
 {
-  "name": "Ägo – demo",
-  "short_name": "Ägo demo",
-  "description": "Samla skog, mark, maskiner, hus, avtal och det du hyr på ett ställe.",
+  "name": "Klarvy – demo",
+  "short_name": "Klarvy demo",
+  "description": "En klar överblick över det praktiska i livet.",
   "lang": "sv",
   "start_url": "./",
   "scope": "./",

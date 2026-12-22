@@ -3,27 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ägo – demo</title>
-<meta name="claude:search" content="Ägo samlar allt man äger på ett ställe: skog, mark, maskiner, fordon, byggnader, avtal och hyrda saker. Man fotar papper eller skriver anteckningar, och appen säger till när avtal går ut, service närmar sig, en skogsavdelning börjar bli mogen eller ett datum i anteckningarna närmar sig. Ljus, varm och luftig design med gul accent, sidomeny på dator och flikrad på mobil.">
+<title>Klarvy – demo</title>
+<meta name="claude:search" content="Klarvy ger en klar överblick över det praktiska i livet: skog, mark, maskiner, fordon, byggnader, avtal och hyrda saker. Man fotar papper eller skriver anteckningar, och appen säger till när avtal går ut, service närmar sig, en skogsavdelning börjar bli mogen eller ett datum i anteckningarna närmar sig. Ljus, varm och luftig design med gul accent, sidomeny på dator och flikrad på mobil.">
 <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131311" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ägo demo">
+<meta name="apple-mobile-web-app-title" content="Klarvy demo">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F7F6F2,#131311);--sf:light-dark(#FFFFFF,#1B1A17);--ink:light-dark(#1C1B18,#F2F0EA);--mut:light-dark(#6B6961,#A3A097);--line:light-dark(#E7E5DE,#2C2B27);--sub:light-dark(#EFEDE6,#23221E);--chip:light-dark(#F3F0E4,#2A2820);--soft:light-dark(#FBF3D5,#342D14);--y:#E9B824;--on-y:#1C1B18;--g1:light-dark(#46603F,#8FB487);--g2:light-dark(#A7B985,#5F7550);--sh:0 18px 40px -22px light-dark(rgba(60,50,20,.18),rgba(0,0,0,.6));--r:22px}
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F2,#131311);--sf:light-dark(#FFFFFF,#1B1A17);--ink:light-dark(#1C1B18,#F2F0EA);--mut:light-dark(#6B6961,#A3A097);--line:light-dark(#E7E5DE,#2C2B27);--sub:light-dark(#EFEDE6,#23221E);--chip:light-dark(#F3F0E4,#2A2820);--soft:light-dark(color-mix(in srgb,var(--y2) 20%,#FFFFFF),color-mix(in srgb,var(--y2) 22%,#1B1A17));--y:#E9B824;--on-y:#1C1B18;--y2:#E9B824;--on-y2:#1C1B18;--g1:light-dark(#46603F,#8FB487);--g2:light-dark(#A7B985,#5F7550);--sh:0 18px 40px -22px light-dark(rgba(60,50,20,.18),rgba(0,0,0,.6));--r:22px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+h1,h2{text-wrap:balance}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:12px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.logo{flex:none;border-radius:25%;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
+.ngroup{padding:0;overflow:hidden}
+.nrow+.nrow{border-top:1px solid var(--sub)}
+.nrow summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:64px}
+.nrow summary::-webkit-details-marker{display:none}
+@media(hover:hover){.nrow summary:hover{background:var(--bg)}}
+.nrow summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:12px}
+.ntitle{display:block;font-size:15.5px;line-height:1.35;text-wrap:pretty}
+.nwhen{flex:none;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mut);padding:4px 10px;border-radius:999px;background:var(--sub);white-space:nowrap}
+.nwhen.hot{background:var(--y2);color:var(--on-y2)}
+.ncar{flex:none;opacity:.4;transition:transform .2s}
+.nrow[open] .ncar{transform:rotate(180deg)}
+.nrow[open] summary{padding-bottom:6px}
+.nmore{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px;font-size:15px;color:var(--mut);max-width:62ch}
+.nmore p{margin:0}
+.nmore .btn{min-height:44px;padding:0 18px}
+.nsave{color:var(--ink);font-weight:500}
+.nsavebox{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.chips.nchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:2px 4px}.nchips::-webkit-scrollbar{display:none}.nchips .chip{flex:none}
+.guide summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:52px}.guide summary::-webkit-details-marker{display:none}.guide[open] .ncar{transform:rotate(180deg)}.guide p{margin:0}
+a.li{color:inherit;text-decoration:none}
+.privacy{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45}.privacy svg{flex:none;margin-top:1px}
+.exbar{position:sticky;top:8px;z-index:30;display:flex;align-items:center;gap:12px;background:var(--y);color:var(--on-y);padding:8px 8px 8px 16px;border-radius:14px;margin:0 0 18px;font-size:14px;font-weight:600;box-shadow:var(--sh)}
+.exbtn{background:var(--on-y);color:var(--y);border-radius:10px;padding:0 14px;min-height:40px;font-weight:600;font-size:14px;white-space:nowrap}
+.obpick{border:1px solid var(--line);border-radius:16px;background:var(--sf)}.obpick.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.nowrapbtn{white-space:nowrap}.nowrapbtn svg{flex:none}.obcheck{width:26px;height:26px;border-radius:99px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none}.obpick.on .obcheck{background:var(--ink);border-color:var(--ink);color:var(--bg)}.obcheck svg{width:15px;height:15px}.obpick.on .obcheck svg{stroke:var(--bg)}
+.obok{width:22px;height:22px;border-radius:99px;background:var(--y2);color:var(--on-y2);display:inline-flex;align-items:center;justify-content:center;flex:none}.obok svg{width:13px;height:13px}
+.obpapers{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--mut)}
+.obscanbar{display:flex;align-items:center;gap:12px;text-align:left;background:var(--soft);border-radius:16px;padding:14px 16px;width:100%}.obscanic{width:40px;height:40px;border-radius:12px;background:var(--y);color:var(--on-y);display:flex;align-items:center;justify-content:center;flex:none}
+.g12{gap:12px}
+.pluscard{display:flex;flex-direction:column;gap:18px;padding:22px;border-radius:var(--r);background:var(--ink);color:var(--bg);box-shadow:var(--sh)}
+.plustag{display:inline-flex;align-self:flex-start;background:var(--y2);color:var(--on-y2);font-size:12px;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:99px}
+.plush{font-size:24px;letter-spacing:-.02em;line-height:1.15;color:var(--bg);margin:0}
+.plusprice{text-align:right;display:flex;flex-direction:column;line-height:1.1}.plusprice b{font-size:24px;letter-spacing:-.02em}.plusprice span{font-size:13px;opacity:.7;white-space:nowrap}
+.plusben{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45}.plusben li{display:flex;gap:12px;align-items:flex-start}.plusben b{color:var(--bg)}
+.pb{width:24px;height:24px;border-radius:99px;background:var(--y2);display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}.pb svg{width:13px;height:13px}
+.plusbtn{background:var(--y2);color:var(--on-y2);min-height:52px;font-size:16px}
+.plusstate{background:color-mix(in srgb,var(--bg) 10%,transparent);border-radius:14px;padding:10px 10px 10px 14px}.plusstate .btn{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+.cmp{display:flex;flex-direction:column;font-size:14.5px}.cmprow{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--sub)}.cmprow>span:not(:first-child){display:flex;justify-content:center}
+.cmphead{border-top:0;padding-top:0;font-size:13px;font-weight:600;color:var(--mut)}.cmprow .no{color:var(--mut)}
+.cmprow .yes svg{width:16px;height:16px;padding:4px;border-radius:99px;background:var(--sub);box-sizing:content-box}.cmprow .yes.plus svg{background:var(--y2)}.cmprow .yes:not(.plus) svg{stroke:var(--ink)}
+.plusnudge{display:flex;align-items:center;gap:10px;text-align:left;width:100%;border:1px dashed var(--line);border-radius:14px;padding:10px 12px;background:var(--sf)}
+.pairgrid{display:grid;gap:40px;grid-template-columns:minmax(0,1fr);align-items:center}@media(min-width:900px){.pairgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.pairsteps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:16px}.pairsteps li::marker{font-weight:700}
+.qrcard{background:#FFFFFF;color:#1C1B18;border-radius:28px;padding:28px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:14px;max-width:380px;width:100%;justify-self:center}
+.qrbox{aspect-ratio:1;display:flex;align-items:center;justify-content:center}.qrbox svg{width:100%;height:auto;display:block}.qrwait{width:100%;aspect-ratio:1;border-radius:16px;background:#EFEDE6}
+.pulse{width:9px;height:9px;border-radius:99px;background:var(--y2);animation:pul 1.4s ease-in-out infinite}@keyframes pul{50%{opacity:.25;transform:scale(.8)}}
+.qrcam{position:relative;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:3/4}.qrcam video{width:100%;height:100%;object-fit:cover;display:block}.qrframe{position:absolute;inset:18%;border:3px solid var(--y2);border-radius:22px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.mirbar{background:var(--ink);color:var(--bg)}.mirbar .exbtn{background:var(--bg);color:var(--ink)}
+.aichoice{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--sf)}.aichoice input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink)}
+.plangrid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:620px){.plangrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}.plan.plus{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.planlist{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-align:center;line-height:1.25;padding:10px 4px;border-radius:14px;border:1px solid var(--line);background:var(--sf)}.swatch.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.sw{width:34px;height:34px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.g20{gap:20px}.nwrap{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -50,10 +107,13 @@ h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
 .ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--sf);display:inline-flex;align-items:center;justify-content:center;flex:none;position:relative}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--sf);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:background .2s,border-color .2s}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media(hover:hover){.btn.o:hover,.chip:not(.on):hover,.ib:hover{background:var(--sub)}.btn.y:hover{background:#DDAE1C}.btn.d:hover{opacity:.9}.tip[data-a]:hover{opacity:.8}}
+.li .grow,.tip,.alert{overflow-wrap:anywhere}
+.areas{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--chip);white-space:nowrap}
-.pill.y{background:var(--y);color:var(--on-y)}
-.dot{width:8px;height:8px;border-radius:99px;background:var(--y);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--y) 25%,transparent)}
+.pill.y{background:var(--y2);color:var(--on-y2)}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--y2);flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--y2) 25%,transparent)}
 .list{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .li{width:100%;min-height:66px;padding:13px 16px;display:flex;align-items:center;gap:14px;border-top:1px solid var(--sub);transition:background .15s}
 .li:first-child{border-top:0}
@@ -67,39 +127,40 @@ h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;min-height:46px;padding:0 12px;font-size:14px;font-weight:500;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabs button.on{color:var(--ink);border-color:var(--ink);font-weight:600}
-.alert{background:var(--soft);border:1px solid color-mix(in srgb,var(--y) 70%,transparent);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.alert{background:var(--soft);border:1px solid color-mix(in srgb,var(--y2) 70%,transparent);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
 .tip{width:100%;padding:12px 0;border-top:1px solid var(--sub);display:block;text-align:left}
 .tip:first-of-type{border-top:0}
 .tip.on{background:var(--soft);margin:0 -20px;padding:12px 20px;width:calc(100% + 40px)}
 .field{display:flex;flex-direction:column;gap:7px}
 .field label{font-size:13px;font-weight:600}
-.field input,.field select,.field textarea{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--sf);font-size:16px;width:100%;transition:border-color .2s}
+.field input,.field select,.field textarea{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background-color:var(--sf);color:var(--ink);font-size:16px;width:100%;transition:border-color .2s}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink)}
 .field textarea{padding:13px 14px;line-height:1.55;resize:vertical}
+.field.found input,.field.found select{border-color:var(--y2);background-color:var(--soft)}
 .field .err{font-size:13px;color:#B5462F;display:none}.field.bad .err{display:block}.field.bad input{border-color:#B5462F}
 .unit{position:relative}.unit input{padding-right:70px}.unit em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:14px;color:var(--mut)}
 .bar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;background:var(--sub)}
 .check{width:24px;height:24px;border-radius:8px;border:2px solid var(--mut);flex:none;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.check.on{background:var(--y);border-color:var(--y)}
+.check.on{background:var(--y2);border-color:var(--y2)}
 .thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:var(--chip)}
 .rise>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 55ms)}
 .pop{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
-.okring{width:96px;height:96px;border-radius:99px;background:var(--y);display:flex;align-items:center;justify-content:center;animation:okk .6s cubic-bezier(.2,1.5,.4,1)}
+.okring{width:96px;height:96px;border-radius:99px;background:var(--y2);display:flex;align-items:center;justify-content:center;animation:okk .6s cubic-bezier(.2,1.5,.4,1)}
 .scanbox{height:280px;border-radius:var(--r);background:var(--sub);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .scanline{position:absolute;left:8%;right:8%;height:2px;background:var(--y);animation:scan 1.1s ease-in-out infinite alternate}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 96px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;z-index:40;animation:rise .3s;box-shadow:var(--sh)}
 .sheetbg{position:fixed;inset:0;background:rgba(20,18,12,.38);z-index:30;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
-.sheet{background:var(--bg);width:100%;max-width:560px;max-height:90dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 24px);animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.sheet{overscroll-behavior:contain;background:var(--bg);width:100%;max-width:560px;max-height:90dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 24px);animation:up .3s cubic-bezier(.2,.8,.2,1)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
 .tabbar button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:500;color:var(--mut);position:relative}
 .tabbar button.on{color:var(--ink)}
 .tabbar .add span{width:48px;height:48px;border-radius:16px;background:var(--y);color:var(--on-y);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh)}
-.cnt{position:absolute;top:4px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--y);color:var(--on-y);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cnt{position:absolute;top:4px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--y2);color:var(--on-y2);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{border-radius:var(--r);padding:16px;background:var(--sf);border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;justify-content:space-between;min-height:104px;transition:transform .15s}
-.tile.big{background:var(--y);border-color:var(--y);color:var(--on-y);grid-column:span 2;min-height:132px}
+.tile{border-radius:var(--r);padding:14px 16px;background:var(--sf);border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;justify-content:space-between;min-height:84px;transition:transform .15s}
+.tile.big{background:var(--y);border-color:var(--y);color:var(--on-y);grid-column:span 2;min-height:112px}
 .tile.sel{box-shadow:inset 0 0 0 2px var(--ink)}
-.tile .n{font-size:30px;font-weight:500;line-height:1}
+.tile .n{font-size:26px;font-weight:500;line-height:1}
 .tile.big .n{font-size:44px}
 .dash,.detail{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .aside{display:flex;flex-direction:column;gap:14px}
@@ -115,6 +176,7 @@ h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
   .bento{grid-template-columns:1.3fr 1fr 1fr}
   .tile.big{grid-column:auto;grid-row:span 2;min-height:220px}
   .tile.big .n{font-size:56px}
+  .tile{min-height:104px}.tile .n{font-size:30px}
   .grid2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .sheetbg{align-items:center}
   .sheet{border-radius:26px;max-height:86dvh;box-shadow:var(--sh)}
@@ -132,6 +194,7 @@ h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
   h1{font-size:34px}
   .dash{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);align-items:start}
   .detail{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}
+  .areas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .aside.sticky{position:sticky;top:32px}
   .toast{bottom:32px}
   .startgrid{grid-template-columns:1.2fr 1fr!important;align-items:center}
@@ -140,9 +203,10 @@ h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
 @media(min-width:1024px){.only-m{display:none!important}}
 </style>
 
+<a class="skip" href="#app">Hoppa till innehållet</a>
 <div class="shell">
   <aside class="side" id="side"></aside>
-  <main id="app" aria-live="polite">
+  <main id="app" tabindex="-1">
     <div class="wrap col g16" aria-label="Laddar">
       <div class="skel" style="height:22px;width:120px"></div><div class="skel" style="height:38px;width:240px"></div>
       <div class="skel" style="height:150px"></div><div class="skel" style="height:66px"></div><div class="skel" style="height:66px"></div>
@@ -220,12 +284,71 @@ const CTYPES = ['El', 'Bredband', 'Försäkring', 'Hyra', 'Arrende', 'Lån', 'An
 /* ================= lagring ================= */
 const DEMO = true;
 const DEMO_NAME = 'Uffe';
-const KEY = DEMO ? 'ago-demo-v2' : 'ago-v1';
-const blank = () => ({ v: 1, onboarded: false, demo: false, profile: { name: '', level: 'big', cats: ['skog', 'maskin', 'bygg', 'hyrt'] }, items: [], dismissed: {}, lock: null });
+const KEY = DEMO ? 'klarvy3-demo' : 'klarvy3';
+const blank = () => ({ v: 1, ai: { on: false, url: '' }, onboarded: false, demo: false, profile: { name: '', level: 'big', cats: ['skog', 'maskin', 'bygg', 'hyrt'] }, items: [], dismissed: {}, lock: null });
 let S = blank(), storeOk = true;
-try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) { storeOk = false; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); storeOk = true; } catch (e) { storeOk = false; toast('Kunde inte spara. Minnet kan vara fullt.'); } };
-const U = { screen: S.onboarded || DEMO ? 'home' : 'start', ob: 0, item: null, tab: 'over', filter: 'alla', unlocked: false, hl: null, fresh: null, sheet: null, scan: null, newCat: null };
+/* Kryptering: AES-GCM med nyckel från användarens kod (PBKDF2). Nyckeln finns bara i minnet medan appen är upplåst. */
+const te = new TextEncoder(), td = new TextDecoder();
+const toB64 = (buf) => { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
+const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+let CRYPT = null, SEALED = null;
+function logo(sz) { return `<svg class="logo" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#1C1B18"/><g stroke="#F7F6F2" stroke-width="12" stroke-linecap="round" fill="none"><path d="M40 30 V90"/><path d="M42 64 L74 90"/><path d="M42 62 L66 42"/></g><circle cx="80" cy="33" r="10" style="fill:var(--y2)"/></svg>`; }
+async function deriveKey(code, salt) { const base = await crypto.subtle.importKey('raw', te.encode(code), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); }
+async function sealNow() { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, CRYPT.key, te.encode(JSON.stringify(S))); localStorage.setItem(KEY, JSON.stringify({ enc: 1, salt: toB64(CRYPT.salt), iv: toB64(iv), ct: toB64(ct) })); }
+try { const raw = localStorage.getItem(KEY) || (DEMO ? null : localStorage.getItem('ago-v1')); if (raw) { const o = JSON.parse(raw); if (o && o.enc) SEALED = o; else S = Object.assign(blank(), o); } } catch (e) { storeOk = false; }
+
+/* ================= telefonen som kärna, datorn som spegel =================
+   Allt sparas i telefonen. En dator kan visa samma sak: datorn visar en QR-kod med en slumpad lådadress och en nyckel,
+   telefonen skannar den och skickar sedan en krypterad kopia till Klarvy-servern (ai-server/worker.js) efter varje ändring.
+   Servern ser bara krypterad data. Datorn hämtar och låser upp med nyckeln, men kan aldrig ändra eller skanna. */
+const DEFAULT_SERVER = ''; // sätts när Klarvy-servern är uppsatt, t.ex. 'https://klarvy.exempel.workers.dev'
+const okServer = (u) => /^https:\/\/[^\s;]+$/.test(u || '') || /^http:\/\/localhost(:\d+)?$/.test(u || '');
+const URLSRV = (() => { try { const u = new URLSearchParams(location.search).get('server') || ''; return okServer(u) ? u : ''; } catch (e) { return ''; } })();
+const MKEY = KEY + ':mirror';
+let MIR = null; try { MIR = JSON.parse(localStorage.getItem(MKEY) || 'null'); } catch (e) { MIR = null; }
+if (MIR) { SEALED = null; S = Object.assign(blank(), MIR.snap || {}); }
+const SERVER = () => String((MIR && MIR.server) || S.server || URLSRV || DEFAULT_SERVER || '').replace(/\/$/, '');
+const saveMir = () => { try { if (MIR) localStorage.setItem(MKEY, JSON.stringify(MIR)); else localStorage.removeItem(MKEY); } catch (e) {} };
+function b64u(u8) { let x = ''; for (let i = 0; i < u8.length; i += 0x8000) x += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(x).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function ub64u(t) { t = String(t).replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; const b = atob(t), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+const boxKey = (k) => crypto.subtle.importKey('raw', ub64u(k), 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function boxSeal(k, obj) { const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await boxKey(k), te.encode(JSON.stringify(obj))); return JSON.stringify({ v: 1, iv: b64u(iv), ct: b64u(new Uint8Array(ct)) }); }
+async function boxOpen(k, txt) { const o = JSON.parse(txt); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64u(o.iv) }, await boxKey(k), ub64u(o.ct)); return JSON.parse(td.decode(pt)); }
+let pushT = null, pollT = null;
+function queuePush() { if (MIR || !S.links || !S.links.length) return; clearTimeout(pushT); pushT = setTimeout(pushNow, 1200); }
+async function pushNow() {
+  if (MIR || !S.links || !S.links.length) return;
+  const snap = Object.assign({}, S, { links: [], lock: null, server: '', plus: null, at: Date.now() });
+  for (const l of S.links) { try { const r = await fetch(l.server + '/box/' + l.id, { method: 'PUT', headers: { 'Content-Type': 'text/plain' }, body: await boxSeal(l.key, snap) }); l.ok = r.ok ? Date.now() : l.ok; l.err = r.ok ? '' : 'Servern svarade ' + r.status; } catch (e) { l.err = 'Ingen kontakt med servern'; } }
+}
+async function pollMirror() {
+  if (!MIR) return; clearTimeout(pollT);
+  if (document.visibilityState === 'visible' && MIR.server) {
+    try {
+      const r = await fetch(MIR.server + '/box/' + MIR.id, { cache: 'no-store' });
+      if (r.status === 404) { if (MIR.paired && !MIR.revoked) { MIR.revoked = true; MIR.snap = null; S = blank(); saveMir(); render(); } }
+      else if (r.ok) { const snap = await boxOpen(MIR.key, await r.text()); if (!MIR.paired || MIR.revoked || snap.at !== MIR.at) { const first = !MIR.paired; Object.assign(MIR, { paired: true, revoked: false, at: snap.at, snap }); S = Object.assign(blank(), snap); saveMir(); if (first) { U.screen = 'home'; toast('Kopplad till telefonen'); } render(); } }
+      MIR.offline = false;
+    } catch (e) { MIR.offline = true; }
+  }
+  pollT = setTimeout(pollMirror, MIR && MIR.paired ? 5000 : 2500);
+}
+const scripts = {};
+const loadScript = (src) => scripts[src] || (scripts[src] = new Promise((res, rej) => { const el = document.createElement('script'); el.src = new URL(src, location.href).href; el.onload = res; el.onerror = () => { delete scripts[src]; rej(); }; document.head.appendChild(el); }));
+let sealT = null;
+const save = () => {
+  if (MIR) return;
+  queuePush();
+  try {
+    if (CRYPT) { clearTimeout(sealT); sealT = setTimeout(() => sealNow().then(() => { storeOk = true; }, () => { storeOk = false; toast('Kunde inte spara. Minnet kan vara fullt.'); }), 150); return; }
+    localStorage.setItem(KEY, JSON.stringify(S)); storeOk = true;
+  } catch (e) { storeOk = false; toast('Kunde inte spara. Minnet kan vara fullt.'); }
+};
+addEventListener('pagehide', () => { if (CRYPT && sealT) { clearTimeout(sealT); sealNow(); } });
+const MACH_AREA = 'Maskiner och fordon';
+const migrate = () => { if (!S.ai) S.ai = { on: false, url: '' }; S.items.forEach((x) => { if (x.cat === 'maskin' || x.cat === 'fordon') x.area = MACH_AREA; }); };
+migrate();
+const U = { screen: MIR ? (MIR.paired && !MIR.revoked ? 'home' : 'pair') : SEALED ? 'locked' : S.onboarded || DEMO ? 'home' : 'start', ob: 0, item: null, tab: 'over', filter: 'alla', unlocked: false, hl: null, fresh: null, sheet: null, scan: null, newCat: null };
 const newItem = (cat, name, area) => ({ id: uid(), cat, name, area: area || '', f: {}, custom: [], priv: [], notes: '', contacts: [], todos: [], docs: [], contracts: [], avd: [], log: [], returned: false, created: todayIso() });
 const getItem = (id) => S.items.find((x) => x.id === id);
 const logTo = (it, text) => it.log.unshift({ d: todayIso(), text });
@@ -234,19 +357,19 @@ const logTo = (it, text) => it.log.unshift({ d: todayIso(), text });
 function loadDemo() {
   const t = today(), D = (n) => isoOf(addDays(t, n)), M = (n) => isoOf(addMonths(t, n)), say = (n) => { const d = addDays(t, n); return d.getDate() + ' ' + MONF[d.getMonth()]; };
   const items = [], add = (cat, name, area, extra) => { const it = Object.assign(newItem(cat, name, area), extra); items.push(it); return it; };
-  add('bygg', 'Bostadshuset', 'Hemmet', { f: { bet: 'Lindås 3:4', byggar: 1978, yta: 186, varme: 'Bergvärme' }, priv: [['Köpeskilling', '2 450 000 kr'], ['Taxeringsvärde', '3 120 000 kr']],
+  add('bygg', 'Bostadshuset', 'Hemmet', { f: { bet: 'Lindås 3:4', byggar: 1978, yta: 186, varme: 'Bergvärme' }, priv: [['El, snitt per månad', '1 450 kr'], ['Sotning 2026', '780 kr']],
     contracts: [{ id: uid(), typ: 'El', namn: 'Elavtal', lev: 'Elbolaget', slut: D(70), upps: 1, kostnad: 1650, pris: 'Rörligt' }, { id: uid(), typ: 'Bredband', namn: 'Fiber', lev: 'Fiberbolaget', slut: M(4), upps: 3, kostnad: 449, pris: '' }, { id: uid(), typ: 'Försäkring', namn: 'Villahemförsäkring', lev: 'Försäkringsbolag A', slut: M(8), upps: 0, kostnad: 610, pris: '' }],
     contacts: [{ name: 'Elbolaget', role: 'Kundtjänst', phone: '' }, { name: 'Sotarn', role: 'Sotare', phone: '' }], notes: 'Huvudkranen sitter i pannrummet, bakom dörren.\nSotarn kommer ' + say(5) + ', lås upp pannrummet.', todos: [{ id: uid(), text: 'Rensa hängrännor', date: M(5), done: false }] });
   add('bygg', 'Jaktstugan', 'Hemmet', { f: { byggar: 1994, yta: 42, varme: 'Kamin' }, contracts: [{ id: uid(), typ: 'Försäkring', namn: 'Fritidshusförsäkring', lev: 'Försäkringsbolag B', slut: M(4), upps: 0, kostnad: 240, pris: '' }], notes: 'Gasolen räcker en säsong.' });
-  add('skog', 'Norrskogen', 'Skogsmark norr', { f: { bet: 'Granås 1:12', kommun: 'Exempelkommun', ha: 96, prod: 88, vol: 19400, tillv: 640 }, priv: [['Köpeskilling', '4 200 000 kr'], ['Köpt', '2014']],
+  add('skog', 'Norrskogen', 'Skogsmark norr', { todos: [{ id: uid(), text: 'Slutavverkning avd 4', date: D(45), done: false }], f: { bet: 'Granås 1:12', kommun: 'Exempelkommun', ha: 96, prod: 88, vol: 19400, tillv: 640 }, priv: [['Röjning avd 3, 2025', '18 500 kr'], ['Skogsbruksplan, ny 2023', '14 000 kr']],
     avd: [{ id: uid(), namn: 'Avd 1 – Granskog', ha: 24, age: 58, sp: 'gran', last: 'Gallring 2008' }, { id: uid(), namn: 'Avd 2 – Tallhed', ha: 31, age: 41, sp: 'tall', last: '' }, { id: uid(), namn: 'Avd 3 – Ungskog', ha: 18, age: 11, sp: 'gran', last: 'Plantering 2015' }, { id: uid(), namn: 'Avd 4 – Lövbryn', ha: 15, age: 52, sp: 'lov', last: '' }],
     contacts: [{ name: 'Virkesköparen', role: 'Virkesköpare', phone: '' }, { name: 'Skogsinspektorn', role: 'Skogsinspektor', phone: '' }], notes: 'Grinden vid norra infarten kärvar.\nGrannen på 1:9 vill titta på sjötomten den ' + say(24) + '.\nSkogsinspektorn går igenom avdelning 1 ' + say(52) + '.' });
   add('skog', 'Västra skiftet', 'Skogsmark väster', { f: { bet: 'Västerby 4:2', ha: 128, prod: 119, vol: 27900, tillv: 910 },
     avd: [{ id: uid(), namn: 'Avd 1 – Gallringsskog', ha: 46, age: 36, sp: 'gran', last: '' }, { id: uid(), namn: 'Avd 2 – Blandskog', ha: 52, age: 55, sp: 'bland', last: 'Gallring 2012' }, { id: uid(), namn: 'Avd 3 – Myr', ha: 30, age: 0, sp: 'bland', last: 'Impediment' }], notes: 'Blött i sydvästra hörnet, kör bara på tjäle.' });
   add('skog', 'Mossen', 'Skogsmark väster', { f: { bet: 'Västerby 4:9', ha: 24 } });
-  add('maskin', 'Skotare', 'Skogsmark norr', { f: { modell: '8-tons skotare', ar: 2016, timmar: 11420, intervall: 500, servTim: 11000, servDatum: M(-4) }, priv: [['Köpt för', '1 150 000 kr']], notes: 'Läcker lite olja vid kranens vridkrans.\nMaskinservice hämtar skotaren ' + say(3) + '.', todos: [{ id: uid(), text: 'Byt hydraulslang vid kranen', date: D(20), done: false }] });
-  add('maskin', 'Traktor', 'Skogsmark söder', { f: { modell: '110 hk', ar: 2012, timmar: 6300, intervall: 400, servTim: 6050, servDatum: M(-6) } });
-  add('fordon', 'Fyrhjuling', 'Skogsmark norr', { f: { reg: 'ABC 123', modell: '570 cc', ar: 2020, mil: 4820, besikt: D(30) } });
+  add('maskin', 'Skotare', MACH_AREA, { f: { modell: '8-tons skotare', ar: 2016, timmar: 11420, intervall: 500, servTim: 11000, servDatum: M(-4) }, priv: [['Service 11 000 h', '18 450 kr'], ['Däck bak, 2025', '42 000 kr']], notes: 'Läcker lite olja vid kranens vridkrans.\nMaskinservice hämtar skotaren ' + say(3) + '.', todos: [{ id: uid(), text: 'Byt hydraulslang vid kranen', date: D(20), done: false }] });
+  add('maskin', 'Traktor', MACH_AREA, { f: { modell: '110 hk', ar: 2012, timmar: 6300, intervall: 400, servTim: 6050, servDatum: M(-6) } });
+  add('fordon', 'Fyrhjuling', MACH_AREA, { f: { reg: 'ABC 123', modell: '570 cc', ar: 2020, mil: 4820, besikt: D(30) } });
   add('hyrt', 'Grävmaskin 5 ton', 'Hyrt', { f: { uthyrare: 'Maskinuthyrningen', fran: D(-22), till: D(26), dagspris: 1450, anv: 'Dikning', senast: D(-18) }, contacts: [{ name: 'Maskinuthyrningen', role: 'Uthyrare', phone: '' }], notes: 'Dikena längs norra vägen är klara.' });
   const old = add('hyrt', 'Flishugg', 'Hyrt', { f: { uthyrare: 'Maskinuthyrningen', fran: D(-48), till: D(-44), dagspris: 1960 }, returned: true }); old.returnedOn = D(-44);
   S.items = items; S.demo = true; S.onboarded = true; S.profile.cats = ['skog', 'maskin', 'fordon', 'bygg', 'hyrt']; S.dismissed = {}; if (DEMO) S.profile.name = DEMO_NAME; save();
@@ -304,7 +427,7 @@ function insights(it) {
       const age = num(a.age), thr = SLUT[a.sp] || 60, last = (a.last || '').toLowerCase();
       if (age == null || last.includes('impediment')) return;
       if (last.includes('slutavverk') && age < 3) push({ id: 'aat:' + a.id, lvl: 'attn', title: a.namn + ': dags för återväxt', body: 'Efter slutavverkning ska ny skog anläggas senast tredje året. Planera plantering.', avd: a.id, kind: 'Skog' });
-      else if (age >= thr - 5) push({ id: 'as:' + a.id + ':' + age, lvl: age >= thr ? 'attn' : 'tip', title: a.namn + (age >= thr ? ' kan vara mogen för slutavverkning' : ' närmar sig slutavverkning'), body: (SPECIES[a.sp] || 'Skog') + ', ' + age + ' år, ' + nf(a.ha) + ' ha. Riktvärde runt ' + thr + ' år, men det beror på markens bördighet. Stäm av med din skogsinspektor.' + (a.sp === 'gran' ? ' Äldre gran är känslig för storm och granbarkborre.' : ''), avd: a.id, kind: 'Skog' });
+      else if (age >= thr - 5) push({ id: 'as:' + a.id + ':' + age, lvl: age >= thr ? 'attn' : 'tip', title: a.namn + (age >= thr ? ' kan vara mogen för slutavverkning' : ' närmar sig slutavverkning'), body: (SPECIES[a.sp] || 'Skog') + ', ' + age + ' år, ' + nf(a.ha) + ' ha. Riktvärde runt ' + thr + ' år, men det beror på markens bördighet. Stäm av med din skogsinspektor. Är ytan minst 0,5 ha ska avverkningsanmälan lämnas till Skogsstyrelsen minst sex veckor innan.' + (a.sp === 'gran' ? ' Äldre gran är känslig för storm och granbarkborre.' : ''), avd: a.id, kind: 'Skog' });
       else if (age >= 5 && age <= 15 && !last.includes('röj')) push({ id: 'ar:' + a.id, lvl: 'tip', title: a.namn + ': röjning kan behövas', body: 'Ungskog på ' + age + ' år växer bättre om den röjs i tid.', avd: a.id, kind: 'Skog' });
       else if (age >= 25 && age <= 50 && !last.includes('gallr')) push({ id: 'ag:' + a.id, lvl: 'tip', title: a.namn + ': gallring kan vara aktuell', body: (SPECIES[a.sp] || 'Skog') + ' på ' + age + ' år. Gallring ger inkomst och bättre tillväxt för träden som står kvar.', avd: a.id, kind: 'Skog' });
     });
@@ -316,6 +439,7 @@ function insights(it) {
     else if (dl != null && dl <= 3) push({ id: 'h-soon:' + f.till, lvl: 'attn', title: 'Ska tillbaka ' + when(f.till), body: 'Hyrs till ' + fmtD(f.till) + '.', act: 'return', kind: 'Hyra' });
     else if (dl != null) push({ id: 'h-info', lvl: 'info', title: dl + ' dagar kvar av hyran', body: 'Tryck "Använd i dag" när du kör den, så märker appen om den står still.', kind: 'Hyra' });
   }
+  it.todos.filter((t) => !t.done && t.date && /avverk/i.test(t.text) && daysTo(t.date) > 7 && daysTo(t.date) <= 56).forEach((t) => push({ id: 'aa:' + t.id, lvl: 'attn', title: 'Avverkningsanmälan för ' + t.text.toLowerCase(), body: 'Avverkning på minst 0,5 ha ska anmälas till Skogsstyrelsen minst sex veckor innan den börjar. Det görs på Mina sidor hos Skogsstyrelsen. Har din virkesköpare redan anmält kan du bocka av.', date: isoOf(new Date(parse(t.date).getTime() - 42 * 864e5)), todo: t.id, kind: 'Skog' }));
   it.todos.filter((t) => !t.done && t.date && daysTo(t.date) <= 7).forEach((t) => push({ id: 't:' + t.id, lvl: 'attn', title: t.text, body: daysTo(t.date) < 0 ? 'Skulle varit klart ' + fmtD(t.date) + '.' : 'Ska göras ' + when(t.date) + '.', date: t.date, todo: t.id, kind: 'Att göra' }));
   const linked = new Set(it.todos.map((t) => t.fromNote).filter(Boolean));
   noteDates(it.notes).forEach((n) => {
@@ -330,10 +454,15 @@ const allNotis = () => S.items.filter((x) => !x.returned).flatMap(insights).filt
 const app = $('#app'), side = $('#side'), tabbar = $('#tabbar'), layer = $('#layer');
 let lastKey = '';
 function render() {
+  applyTheme();
   const key = U.screen + ':' + (U.item || '') + ':' + U.tab;
   const y = key === lastKey ? window.scrollY : 0;
-  app.innerHTML = ({ start: vStart, home: vHome, detail: vDetail, add: vAdd, newitem: vNew, scan: vScan, notis: vNotis, avtal: vAvtal, history: vHistory, settings: vSettings })[U.screen]();
-  const nav = U.screen !== 'start' && U.screen !== 'scan';
+  if (U.screen !== 'qrscan' && qrStream) stopQr();
+  if (MIR && MIR.revoked) U.screen = 'pair';
+  app.innerHTML = exBar() + mirBar() + ({ pair: vPair, qrscan: vQrscan, locked: vLocked, start: vStart, home: vHome, detail: vDetail, add: vAdd, newitem: vNew, scan: vScan, notis: vNotis, avtal: vAvtal, history: vHistory, settings: vSettings })[U.screen]();
+  if (MIR) app.querySelectorAll('input,textarea,select').forEach((x) => { if (!x.closest('.sheet')) x.disabled = true; });
+  if (U.screen === 'qrscan' && !qrStream) setTimeout(startQr, 0);
+  const nav = !['start', 'scan', 'locked', 'pair', 'qrscan'].includes(U.screen);
   side.innerHTML = nav ? vSide() : ''; side.style.display = nav ? '' : 'none'; side.parentElement.classList.toggle('noside', !nav);
   tabbar.innerHTML = nav ? vTabbar() : ''; tabbar.style.display = nav ? '' : 'none';
   layer.innerHTML = U.sheet ? vSheet() : '';
@@ -343,13 +472,13 @@ function render() {
 const navOn = (k) => (U.screen === k || (k === 'home' && ['detail', 'add', 'newitem'].includes(U.screen)) || (k === 'avtal' && U.screen === 'history')) ? 'on' : '';
 function vSide() {
   const n = allNotis().length;
-  return `<div class="row" style="padding:0 10px 22px"><div style="width:30px;height:30px;border-radius:9px;background:var(--y);display:flex;align-items:center;justify-content:center"><span style="width:12px;height:12px;border-radius:4px;background:var(--on-y)"></span></div><span style="font-weight:700;font-size:19px;letter-spacing:-.02em">Ägo</span>${DEMO ? '<span class="pill">Demo</span>' : ''}</div>
+  return `<div class="row" style="padding:0 10px 22px">${logo(30)}<span style="font-weight:700;font-size:19px;letter-spacing:-.035em">Klarvy</span>${DEMO ? '<span class="pill">Demo</span>' : ''}</div>
     <button class="nav ${navOn('home')}" data-a="go" data-v="home">${I.home} Översikt</button>
     <button class="nav ${navOn('notis')}" data-a="go" data-v="notis">${I.bell} Behöver dig ${n ? `<span class="pill y" style="margin-left:auto">${n}</span>` : ''}</button>
     <button class="nav ${navOn('avtal')}" data-a="go" data-v="avtal">${I.file} Avtal och hyrt</button>
     <button class="nav ${navOn('settings')}" data-a="go" data-v="settings">${I.gear} Inställningar</button>
     <button class="btn y" style="margin-top:18px" data-a="go" data-v="add">${I.plus} Lägg till</button>
-    <p class="small mut" style="margin-top:auto;padding:0 10px">${DEMO ? 'Påhittad data för visning.' : 'Allt sparas bara på den här enheten.'}</p>`;
+    <p class="small mut" style="margin-top:auto;padding:0 10px">${MIR ? 'Visar telefonens Klarvy. Ändra och skanna i telefonen.' : DEMO ? 'Påhittad data för visning.' : 'Allt sparas bara på den här enheten.'}</p>`;
 }
 function vTabbar() {
   const n = allNotis().length;
@@ -378,38 +507,183 @@ const notisCard = (n, compact) => { const it = getItem(n.item); if (compact) ret
   ${n.save ? `<div class="row" style="align-items:flex-start;gap:10px;background:var(--soft);border-radius:14px;padding:12px 14px">${I.bulb}<span style="font-size:14px"><b>Möjlig besparing.</b> ${esc(n.save)}</span></div>` : ''}
   <div class="row g8" style="margin-top:4px">${n.act === 'return' ? `<button class="btn y grow" style="min-height:44px" data-a="returnid" data-v="${it.id}">Lämna tillbaka</button>` : n.note ? `<button class="btn y grow" style="min-height:44px" data-a="note2todo" data-v="${esc(n.id)}" data-i="${it.id}">Lägg i att göra</button>` : `<button class="btn y grow" style="min-height:44px" data-a="open" data-v="${it.id}">Visa</button>`}<button class="btn o grow" style="min-height:44px" data-a="dismiss" data-v="${esc(n.id)}">Klar</button></div></article>`; };
 
+/* ================= guide för att lägga in saker ================= */
+const GUIDE = {
+  skog: { papers: ['Skogsbruksplanen, första sidan med areal och virkesförråd', 'Tabellen med avdelningar, den klistrar du in efteråt', 'Senaste virkesredovisningen eller avräkningen'], key: ['bet', 'ha'] },
+  mark: { papers: ['Fastighetsbeteckningen, den står på taxeringsbeskedet', 'Arrendeavtalet, om marken arrenderas ut'], key: ['bet', 'ha'] },
+  maskin: { papers: ['Senaste servicekvittot eller arbetsordern', 'Instruktionsboken, för serviceintervallet', 'Timräknaren i hytten'], key: ['modell', 'timmar', 'intervall'] },
+  fordon: { papers: ['Registreringsnumret räcker för att börja', 'Senaste servicekvittot, om du vill'], key: ['reg', 'besikt'] },
+  bygg: { papers: ['Elavtalet', 'Försäkringsbrevet', 'Bredbandsavtalet'], key: ['bet'] },
+  hyrt: { papers: ['Hyresavtalet eller orderbekräftelsen från uthyraren'], key: ['uthyrare', 'till', 'dagspris'] }
+};
+const DEF_AREA = { skog: 'Skogen', mark: 'Marken', bygg: 'Hemmet', maskin: 'Maskiner och fordon', fordon: 'Maskiner och fordon', hyrt: 'Hyrt' };
+const HELP = { bet: 'Står i skogsbruksplanen, köpekontraktet eller taxeringsbeskedet. T.ex. Granås 1:12.', ha: 'Står på första sidan i skogsbruksplanen.', prod: 'Står i skogsbruksplanens sammanställning.', vol: 'Står i skogsbruksplanens sammanställning.', tillv: 'Står i skogsbruksplanens sammanställning.', timmar: 'Läs av timräknaren i hytten.', intervall: 'Står i instruktionsboken. Ofta 500 timmar.', servTim: 'Står på senaste servicekvittot.', reg: 'Står på skylten och registreringsbeviset.', besikt: 'Vet du inte? Spara först, sedan finns en knapp som frågar Transportstyrelsen gratis via sms.', till: 'Dagen maskinen ska lämnas tillbaka.', dagspris: 'Står i hyresavtalet.', uthyrare: 'Firman du hyr av.' };
+const namePh = (cat) => cat === 'skog' ? 't.ex. Norrskogen' : cat === 'hyrt' ? 't.ex. Grävmaskin' : cat === 'bygg' ? 't.ex. Bostadshuset' : cat === 'fordon' ? 't.ex. Pickupen' : 't.ex. ' + CATS[cat].hint.split(',')[0];
+const privacyNote = (sc) => `<div class="privacy">${I.lock}<span><b>Bilden lämnar aldrig telefonen.</b> Texten läses här, i den här enheten${aiAvail() && !(sc && sc.noAi) ? '. Till AI-hjälpen skickas bara text, utan personnummer och kontonummer' : ', och inget skickas iväg'}.</span></div>`;
+const exBar = () => (S.demo && !DEMO && !MIR && U.screen !== 'start' && U.screen !== 'locked' ? `<div class="exbar" role="status"><span class="grow">Du tittar på påhittade exempel.</span><button class="exbtn" data-a="sheet" data-v="wipe">Börja med mina egna</button></div>` : '');
+
+/* ================= koppling till datorn ================= */
+const clock = (t) => { const d = new Date(t); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
+function vPair() {
+  if (MIR && MIR.revoked) return `<div class="narrow col g20 rise" style="min-height:70dvh;justify-content:center"><div style="--i:0">${logo(44)}</div><h1 style="--i:1">Kopplingen är borttagen</h1><p class="mut" style="--i:2">Telefonen har kopplat bort den här datorn, så inget visas här längre. Vill du se Klarvy igen kopplar du på nytt.</p><div class="row g8 nwrap" style="--i:3"><button class="btn y" data-a="pairnew">Koppla igen</button><button class="btn o" data-a="unmirror">Stäng</button></div></div>`;
+  const txt = 'KLARVY1;' + (MIR.server || '') + ';' + MIR.id + ';' + MIR.key;
+  let qr = '<div class="qrwait"></div>';
+  if (window.qrcode) { try { const q = qrcode(0, 'M'); q.addData(txt); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true, alt: 'QR-kod för att koppla telefonen' }); } catch (e) { qr = '<p class="small">Kunde inte rita koden.</p>'; } }
+  else loadScript('lib/qrcode.js').then(() => { if (U.screen === 'pair') render(); }, () => {});
+  return `<div class="wrap" style="display:grid;min-height:calc(100dvh - 120px);align-content:center"><div class="pairgrid">
+    <div class="col g20 rise">
+      <div class="row" style="--i:0">${logo(36)}<span style="font-weight:700;font-size:22px;letter-spacing:-.035em">Klarvy</span></div>
+      <h1 style="--i:1;font-size:clamp(32px,4.4vw,46px);letter-spacing:-.035em;line-height:1.05">Visa din telefon<br>på datorn.</h1>
+      <ol class="pairsteps" style="--i:2"><li><b>Öppna Klarvy i telefonen.</b></li><li><b>Gå till Inställningar</b> och tryck på Visa på datorn.</li><li><b>Tryck på Skanna kod</b> och rikta kameran mot koden här bredvid.</li></ol>
+      <div style="--i:3">${`<div class="privacy">${I.lock}<span><b>Allt stannar i telefonen.</b> Datorn får en krypterad kopia som bara den här datorn kan låsa upp. Skanna och ändra gör du alltid i telefonen, och det syns här direkt efteråt.</span></div>`}</div>
+      ${MIR.server ? '' : `<p class="small" style="--i:4"><span class="pill">Inte uppsatt än</span> Kopplingen behöver Klarvy-servern. Koden fungerar när den är uppsatt.</p>`}
+      <div class="row g8" style="--i:5"><button class="btn o" data-a="unmirror">Avbryt</button></div>
+    </div>
+    <div class="qrcard rise"><div class="qrbox" data-pair="${esc(txt)}">${qr}</div><p class="row g8 small" style="justify-content:center"><span class="pulse" aria-hidden="true"></span><span>Väntar på telefonen …</span></p></div>
+  </div></div>`;
+}
+function vQrscan() {
+  return `<div class="narrow col g16"><div class="row" style="margin-bottom:6px"><button class="ib" data-a="qrcancel" aria-label="Stäng">${I.x}</button><h1 style="font-size:24px">Skanna koden på datorn</h1></div>
+    <div class="qrcam"><video id="qrv" playsinline muted autoplay></video><span class="qrframe" aria-hidden="true"></span></div>
+    <p id="qrmsg" class="small mut" style="text-align:center">Rikta kameran mot QR-koden på datorns skärm.</p>
+    <div class="privacy">${I.lock}<span><b>Kameran används bara för att läsa koden.</b> Ingen bild sparas eller skickas.</span></div></div>`;
+}
+const mirBar = () => (MIR && MIR.paired && !MIR.revoked && U.screen !== 'pair' ? `<div class="exbar mirbar" role="status"><span class="grow">Visar telefonens Klarvy${S.demo ? ' med exempel' : ''}${MIR.at ? ' · uppdaterad ' + clock(MIR.at) : ''}${MIR.offline ? ' · ingen kontakt just nu' : ''}</span><button class="exbtn" data-a="sheet" data-v="mirror">Om kopplingen</button></div>` : '');
+let qrStream = null, qrT = null;
+async function startQr() {
+  const v = $('#qrv'), msg = (t) => { const m = $('#qrmsg'); if (m) m.textContent = t; }; if (!v || qrStream) return;
+  try { qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); v.srcObject = qrStream; await v.play(); }
+  catch (e) { qrStream = null; msg('Kameran gick inte att starta. Tillåt kameran för Klarvy i telefonens inställningar och försök igen.'); return; }
+  let det = null; try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; }
+  if (!det) { try { await loadScript('lib/jsQR.js'); } catch (e) { msg('Kunde inte ladda kodläsaren.'); return; } }
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  const tick = async () => {
+    if (U.screen !== 'qrscan' || !qrStream) return; let txt = null;
+    try { if (det) { const r = await det.detect(v); if (r[0]) txt = r[0].rawValue; } else if (v.videoWidth) { const w = Math.min(720, v.videoWidth), h = Math.round(v.videoHeight * w / v.videoWidth); cv.width = w; cv.height = h; cx.drawImage(v, 0, 0, w, h); const r = jsQR(cx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'attemptBoth' }); if (r) txt = r.data; } } catch (e) {}
+    if (txt) { if (txt.startsWith('KLARVY1;')) { stopQr(); gotPair(txt); return; } msg('Det där är ingen Klarvy-kod. Rikta kameran mot koden på datorn.'); }
+    qrT = setTimeout(tick, 180);
+  };
+  tick();
+}
+function stopQr() { clearTimeout(qrT); if (qrStream) qrStream.getTracks().forEach((t) => t.stop()); qrStream = null; }
+function gotPair(txt) {
+  const [, server, id, key] = txt.split(';');
+  if (!okServer(server) || !/^[A-Za-z0-9_-]{16,64}$/.test(id || '') || !/^[A-Za-z0-9_-]{40,46}$/.test(key || '')) { toast(server ? 'Koden gick inte att använda.' : 'Datorn har ingen server inställd än, så kopplingen kan inte göras.'); go('settings'); return; }
+  if ((S.links || []).some((l) => l.id === id)) { toast('Den datorn är redan kopplad.'); go('settings'); return; }
+  U.screen = 'settings'; U.sheet = { type: 'pairok', server, id, key }; render();
+}
+
+/* ================= färgtema ================= */
+const THEMES = [
+  { id: 'gul', name: 'Ockra', a: '#E9B824' },
+  { id: 'mossa', name: 'Mossa', a: '#A9B86C' },
+  { id: 'fjord', name: 'Fjord', a: '#93B5CC' },
+  { id: 'lingon', name: 'Lingon', a: '#E07B62' },
+  { id: 'granskog', name: 'Granskog', a: '#2F5D46', aD: '#6F9C7F', b: '#E9B824' },
+  { id: 'natt', name: 'Natt', a: '#2E4A62', aD: '#7FA0BD', b: '#E5C68E' },
+  { id: 'tegel', name: 'Tegel', a: '#9A4A30', aD: '#D08466', b: '#E8D5AE' }
+];
+/* Enfärgade teman: ljus accent med mörk text. Tvåfärgade: mörk huvudfärg med vit text (ljusare variant i mörkt läge)
+   och en ljus, varm färg för markeringar. Alla par är kontrollerade mot WCAG, minst 4,5:1 för text. */
+function applyTheme() { const t = THEMES.find((x) => x.id === S.theme) || THEMES[0], r = document.documentElement.style;
+  r.setProperty('--y', t.aD ? `light-dark(${t.a},${t.aD})` : t.a); r.setProperty('--on-y', t.aD ? 'light-dark(#FFFFFF,#1C1B18)' : '#1C1B18'); r.setProperty('--y2', t.b || t.a); }
+const swatch = (t) => `<button class="swatch${(S.theme || 'gul') === t.id ? ' on' : ''}" data-a="theme" data-v="${t.id}" aria-pressed="${(S.theme || 'gul') === t.id}"><span class="sw" style="background:${t.b ? `linear-gradient(135deg,${t.a} 58%,${t.b} 58%)` : t.a}"></span><span class="small">${t.name}</span></button>`;
+
+/* ================= kalender =================
+   Påminnelser utan server: datumen sparas som en kalenderfil (.ics) som telefonens kalender läser in.
+   Kalendern sköter sedan påminnelsen, även när Klarvy är stängd. */
+const icsEsc = (t) => String(t || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+function icsOf(list) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Klarvy//SV', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Klarvy'];
+  list.forEach((n) => { const d0 = parse(n.date); if (!d0) return; const it = getItem(n.item), nx = new Date(d0.getTime() + 864e5);
+    L.push('BEGIN:VEVENT', 'UID:' + hash(n.id) + '@klarvy', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + isoOf(d0).replace(/-/g, ''), 'DTEND;VALUE=DATE:' + isoOf(nx).replace(/-/g, ''), 'SUMMARY:' + icsEsc(n.title), 'DESCRIPTION:' + icsEsc((it ? it.name + '. ' : '') + (n.body || '')), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(n.title), 'TRIGGER:-PT15H', 'END:VALARM', 'END:VEVENT'); });
+  L.push('END:VCALENDAR'); return L.join('\r\n');
+}
+const datedNotis = () => S.items.filter((x) => !x.returned).flatMap(insights).filter((n) => n.date && !S.dismissed[n.id] && daysTo(n.date) >= 0);
+function downloadFile(name, text, type) {
+  if (window.top !== window.self) { toast('I förhandsvisningen går det inte att spara filer. Det fungerar i den riktiga appen.'); return; }
+  const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([text], { type })); l.download = name; document.body.appendChild(l); l.click(); setTimeout(() => { URL.revokeObjectURL(l.href); l.remove(); }, 1500);
+}
+/* ================= klistra in avdelningar =================
+   Tabellen ur skogsbruksplanen (Excel, PDF eller planprogram) klistras in som text. Rubriker används om de finns. */
+function parseAvd(txt) {
+  const lines = String(txt || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean); if (!lines.length) return [];
+  const split = (l) => (l.includes('\t') ? l.split('\t') : l.includes(';') ? l.split(';') : l.split(/\s+/)).map((x) => x.trim()).filter((x) => x !== '');
+  const spOf = (t) => { t = String(t || '').toLowerCase(); if (/gran/.test(t)) return 'gran'; if (/tall|furu/.test(t)) return 'tall'; if (/bland/.test(t)) return 'bland'; if (/löv|lov|björk|\bek\b|bok|asp|\bal\b|lönn/.test(t)) return 'lov'; return null; };
+  const n = (t) => { if (t == null) return null; const v = parseFloat(String(t).replace(/\s/g, '').replace(',', '.')); return isNaN(v) ? null : v; };
+  const head = split(lines[0]).map((x) => x.toLowerCase()); let map = null;
+  if (head.some((h) => /areal|^ha$|ålder|trädslag|avd/.test(h))) { map = { nr: head.findIndex((h) => /avd|^nr/.test(h)), ha: head.findIndex((h) => /areal|^ha$/.test(h)), age: head.findIndex((h) => /ålder/.test(h)), sp: head.findIndex((h) => /trädslag|bestånd|huggningsklass/.test(h)) }; lines.shift(); }
+  return lines.map((l) => { const c = split(l); let nr = null, ha = null, age = null, sp = null;
+    if (map) { nr = map.nr >= 0 ? c[map.nr] : null; ha = map.ha >= 0 ? n(c[map.ha]) : null; age = map.age >= 0 ? n(c[map.age]) : null; sp = map.sp >= 0 ? spOf(c[map.sp]) : null; }
+    if (!sp) sp = c.map(spOf).find(Boolean) || null;
+    if (ha == null || age == null) { const nums = c.map(n).filter((v) => v != null); if (nr == null) nr = nums.shift(); else if (nums.length && nums[0] === n(nr)) nums.shift(); if (ha == null) ha = nums.shift(); if (age == null) age = nums.find((v) => Number.isInteger(v) && v > 0 && v <= 250); }
+    if (nr == null && ha == null) return null;
+    const label = nr != null ? String(nr).replace(/\.0$/, '') : '?';
+    return { id: uid(), namn: 'Avd ' + label + (sp ? ' – ' + SPECIES[sp] : ''), ha: ha != null ? ha : null, age: age != null ? Math.round(age) : null, sp: sp || 'bland', last: '' }; }).filter(Boolean);
+}
+
+/* ================= skydd mot känsliga uppgifter =================
+   Klarvy ska inte innehålla uppgifter som kan skada om de läcker. De här mönstren stoppas när man sparar,
+   och maskeras alltid innan text skickas till en AI. */
+const luhn = (d) => { let s = 0; for (let i = 0; i < d.length; i++) { let n = +d[d.length - 1 - i]; if (i % 2) { n *= 2; if (n > 9) n -= 9; } s += n; } return s % 10 === 0; };
+const SENS = [
+  ['ett personnummer', /\b(?:19|20)?\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]|[6-9]\d)[-+ ]?\d{4}\b/g, (m) => /[-+]/.test(m) || luhn(m.replace(/\D/g, '').slice(-10))],
+  ['ett kortnummer', /\b(?:\d[ -]?){13,19}\b/g, (m) => luhn(m.replace(/\D/g, ''))],
+  ['ett IBAN-nummer', /\bSE\d{2}[ ]?(?:\d{4}[ ]?){5}\b/gi, () => true],
+  ['ett kontonummer', /\b\d{4}[ ,.-]\d{1,2}[ ,.-]?\d{3}[ ,.-]?\d{3,4}(?:[ ,.-]?\d{1,4}){0,2}\b/g, (m) => !/^\d{4}-\d{2}-\d{2}$/.test(m.trim())],
+  ['en kod eller ett lösenord', /\b(?:lösen(?:ord)?|pin(?:kod)?|bankid|portkod|larmkod)\s*[:=]?\s*\S+/gi, () => true]
+];
+function findSens(text) { const out = []; String(text || '').split('\n').forEach((line) => SENS.forEach(([what, re, ok]) => { (line.match(re) || []).forEach((m) => { if (ok(m)) out.push(what); }); })); return [...new Set(out)]; }
+function redact(text) { let t = String(text || ''); SENS.forEach(([, re, ok]) => { t = t.replace(re, (m) => (ok(m) ? '[borttaget]' : m)); }); return t; }
+const sensMsg = (list) => 'Det ser ut som ' + list.join(' och ') + '. Sådant sparas inte i Klarvy, så att inget känsligt kan läcka.';
+
 /* ================= vyer ================= */
+function vLocked() {
+  return `<div class="narrow" style="display:grid;min-height:calc(100dvh - 120px);align-content:center"><form class="col g16 rise" data-form="unlockapp" novalidate>
+    <div style="--i:0;width:56px;height:56px;border-radius:18px;background:var(--y);color:var(--on-y);display:flex;align-items:center;justify-content:center">${I.lock}</div>
+    <h1 style="--i:1">Klarvy är låst</h1><p class="mut" style="--i:2">All data är krypterad. Skriv din kod för att låsa upp.</p>
+    <div class="field" style="--i:3"><label for="u-code">Kod</label><input id="u-code" name="code" type="password" autocomplete="current-password" required><span class="err">Fel kod. Försök igen.</span></div>
+    <button class="btn y full" style="--i:4" type="submit">Lås upp</button></form></div>`;
+}
 function vStart() {
   const p = S.profile, step = U.ob;
   if (step === 0) return `<div class="wrap" style="display:grid;min-height:calc(100dvh - 120px);align-content:center"><div class="startgrid" style="display:grid;gap:40px;grid-template-columns:minmax(0,1fr)">
     <div class="col g24 rise" style="max-width:560px">
-      <div class="row" style="--i:0"><div style="width:34px;height:34px;border-radius:10px;background:var(--y);display:flex;align-items:center;justify-content:center"><span style="width:13px;height:13px;border-radius:4px;background:var(--on-y)"></span></div><span style="font-weight:700;font-size:21px;letter-spacing:-.02em">Ägo</span></div>
+      <div class="row" style="--i:0">${logo(36)}<span style="font-weight:700;font-size:22px;letter-spacing:-.035em">Klarvy</span></div>
       <h1 style="--i:1;font-size:clamp(38px,6vw,58px);letter-spacing:-.04em;line-height:1">Allt du äger,<br>på ett ställe.</h1>
       <p class="mut" style="--i:2;font-size:17px;max-width:46ch">Skog, mark, maskiner, hus, avtal och det du hyr. Fota papperen eller skriv en rad i anteckningarna, så håller appen koll på datum, service och vad som är dags att göra.</p>
-      <div class="col g8" style="--i:3;max-width:380px"><button class="btn y full" data-a="ob" data-v="1">Kom igång</button><button class="btn o full" data-a="demo">Prova med exempeldata</button></div>
-      <p class="small mut" style="--i:4">Ingen inloggning. Allt sparas bara på den här enheten.</p>
+      <div class="col g8 only-m" style="--i:3;max-width:380px"><button class="btn y full" data-a="ob" data-v="1">Kom igång</button><button class="btn o full" data-a="demo">Titta runt med exempel först</button></div>
+      <div class="col g8 hide-m" style="--i:3;max-width:380px"><button class="btn y full" data-a="pairstart">Visa min telefon här</button><button class="btn o full" data-a="demo">Titta runt med exempel först</button><button class="small mut" style="min-height:44px;text-decoration:underline;align-self:flex-start" data-a="ob" data-v="1">Börja här på datorn i stället</button></div>
+      <p class="small hide-m" style="--i:3;max-width:44ch"><b>Klarvy bor i telefonen.</b> Där skannar du papper och lägger in saker. På datorn ser du samma sak, kopplat med en QR-kod.</p>
+      <p class="small mut" style="--i:4;max-width:44ch">Exemplen är påhittade. Ett tryck på den gula raden högst upp tar dig tillbaka hit för att börja med dina egna saker. Ingen inloggning, allt sparas bara på den här enheten.</p>
     </div>
     <div class="hide-m sf rise" style="padding:22px 24px;box-shadow:var(--sh)">
       <div class="row between" style="--i:0;margin-bottom:6px"><h2>Behöver dig</h2><span class="pill y">3</span></div>
       ${[['Avtal · Bostadshuset', 'Elavtalet löper ut i mars', 'om 9 dagar'], ['Skog · Norrskogen', 'Avd 1 närmar sig slutavverkning', 'Tips'], ['Anteckning · Skotare', 'Maskinservice hämtar skotaren', 'i morgon']].map((r, i) => `<div class="tip" style="--i:${i + 1}"><div class="row between"><span class="small mut">${r[0]}</span><span class="small b">${r[2]}</span></div><p class="b">${r[1]}</p></div>`).join('')}
       <p class="small mut" style="--i:4;margin-top:10px">Så här kan det se ut</p></div></div></div>`;
-  if (step === 1) return `<div class="narrow col g24 rise"><p class="eyebrow" style="--i:0">Steg 1 av 2</p><h1 style="--i:1">Vem använder appen?</h1>
-    <div class="field" style="--i:2"><label for="ob-name">Ditt förnamn</label><input id="ob-name" data-bind="profile.name" value="${esc(p.name)}" autocomplete="given-name"><span class="small mut">Valfritt. Används bara för att hälsa.</span></div>
-    <div class="col g8" style="--i:3"><p class="small b">Vilken typ av ägare är du?</p>
-    ${[['big', 'Jag äger mycket', 'Skog, mark, maskiner och fastigheter'], ['private', 'Privatperson', 'Hem, bil, avtal och några egendomar']].map(([v, t, s]) => `<button class="sf pad press" style="${p.level === v ? 'box-shadow:inset 0 0 0 2px var(--ink)' : ''}" data-a="level" data-v="${v}"><span class="b" style="display:block">${t}</span><span class="small mut">${s}</span></button>`).join('')}</div>
-    <button class="btn d full" style="--i:4" data-a="ob" data-v="2">Nästa</button></div>`;
-  return `<div class="narrow col g24 rise"><p class="eyebrow" style="--i:0">Steg 2 av 2</p><h1 style="--i:1">Vad vill du ha koll på?</h1>
-    <p class="mut" style="--i:2">Det styr vad som visas först. Du kan ändra när som helst.</p>
-    <div class="chips" style="--i:3">${CAT_KEYS.map((k) => `<button class="chip${p.cats.includes(k) ? ' on' : ''}" data-a="cat" data-v="${k}">${CATS[k].label}</button>`).join('')}</div>
-    <button class="btn y full" style="--i:4" data-a="finish">Klart</button></div>`;
+  if (step === 1) return `<div class="narrow col g24 rise"><button class="ib" style="--i:0" data-a="ob" data-v="0" aria-label="Tillbaka">${I.back}</button><p class="eyebrow" style="--i:0">Steg 1 av 2</p><h1 style="--i:1">Vad äger du?</h1>
+    <p class="mut" style="--i:1">Välj det som stämmer. Du lägger in sakerna i nästa steg, och kan ändra när som helst.</p>
+    <div class="col g8" style="--i:2">${CAT_KEYS.map((k) => { const on = p.cats.includes(k); return `<button class="li obpick${on ? ' on' : ''}" data-a="cat" data-v="${k}" aria-pressed="${on}"><span class="badge">${CATS[k].short}</span><span class="grow"><span class="b" style="display:block">${CATS[k].label}</span><span class="small mut">${CATS[k].hint}</span></span><span class="obcheck" aria-hidden="true">${on ? I.ok : ''}</span></button>`; }).join('')}</div>
+    <div class="field" style="--i:3"><label for="ob-name">Ditt förnamn</label><input id="ob-name" data-bind="profile.name" value="${esc(p.name)}" autocomplete="given-name" placeholder="Valfritt…"><span class="small mut">Används bara för att hälsa.</span></div>
+    <button class="btn d full" style="--i:4" data-a="ob" data-v="2" ${p.cats.length ? '' : 'disabled'}>Nästa</button></div>`;
+  const cats = p.cats.length ? p.cats : ['skog'];
+  const added = S.items.filter((x) => !x.returned);
+  return `<div class="narrow col g20 rise">${S.onboarded ? '' : `<button class="ib" style="--i:0" data-a="ob" data-v="1" aria-label="Tillbaka">${I.back}</button><p class="eyebrow" style="--i:0">Steg 2 av 2</p>`}<h1 style="--i:1">Lägg in dina saker</h1>
+    <p class="mut" style="--i:1">Enklast är att ta fram papperen och fota dem, så fyller appen i åt dig. Har du inget papper till hands skriver du in det viktigaste, det tar en halv minut.</p>
+    <div style="--i:2">${privacyNote()}</div>
+    ${cats.map((k, i) => { const mine = added.filter((x) => x.cat === k); return `<section class="sf pad col g12" style="--i:${i + 3}"><div class="row g8"><span class="badge">${CATS[k].short}</span><h2 class="grow">${CATS[k].label}</h2>${mine.length ? `<span class="pill y">${mine.length} tillagd${mine.length > 1 ? 'a' : ''}</span>` : ''}</div>
+      ${mine.length ? `<div class="col g6">${mine.map((x) => `<p class="row g8 small b" style="gap:8px"><span class="obok" aria-hidden="true">${I.ok}</span>${esc(x.name)}</p>`).join('')}</div>` : ''}
+      <div class="col g6"><p class="small b">Ta fram</p><ul class="obpapers">${GUIDE[k].papers.map((t) => `<li>${t}</li>`).join('')}</ul></div>
+      <div class="row g8 nwrap"><button class="btn y grow nowrapbtn" data-a="obscan" data-v="${k}">${I.cam} Fota papper</button><button class="btn o grow" data-a="obnew" data-v="${k}">Skriv in</button></div></section>`; }).join('')}
+    <div class="col g8" style="--i:${cats.length + 3}"><button class="btn d full" data-a="finish">${added.length ? 'Klart, visa min översikt' : 'Jag gör det senare'}</button>${S.onboarded ? '' : `<button class="small mut" style="min-height:44px;text-decoration:underline" data-a="demo">Titta på exempel i stället</button>`}</div></div>`;
 }
 
 function vHome() {
   const live = S.items.filter((x) => !x.returned), notis = allNotis(), name = S.profile.name;
   const hr = new Date().getHours(), hello = (hr < 10 ? 'God morgon' : hr < 18 ? 'Hej' : 'God kväll') + (name ? ', ' + esc(name) : '');
-  const top = `<div class="row between" style="margin-bottom:26px;align-items:flex-end"><div class="col g6"><p class="eyebrow">${hello}</p><h1>Mina tillgångar</h1></div></div>`;
+  const top = `<div class="row only-m" style="gap:8px;margin-bottom:22px">${logo(26)}<span style="font-weight:700;font-size:17px;letter-spacing:-.035em">Klarvy</span>${DEMO ? '<span class="pill">Demo</span>' : ''}</div><div class="row between" style="margin-bottom:26px;align-items:flex-end"><div class="col g6"><p class="eyebrow">${hello}</p><h1>Din översikt</h1></div></div>`;
   if (!S.items.length) return `<div class="wrap">${top}<div class="sf" style="padding:clamp(24px,5vw,48px)"><div class="col g16 rise" style="max-width:520px"><div style="--i:0;width:56px;height:56px;border-radius:18px;background:var(--y);color:var(--on-y);display:flex;align-items:center;justify-content:center">${I.plus}</div>
-    <h2 style="--i:1;font-size:24px;letter-spacing:-.02em">Börja med en sak</h2><p class="mut" style="--i:2">Lägg till en skog, en maskin eller huset. Det tar en halv minut, och resten kan du fota in efter hand.</p>
+    <h2 style="--i:1;font-size:24px;letter-spacing:-.02em">Börja med en sak</h2><p class="mut" style="--i:2">Ta fram ett papper, till exempel skogsbruksplanen eller ett servicekvitto, och fota det. Appen visar steg för steg vad du behöver.</p>
     <div class="row wrapr g8" style="--i:3"><button class="btn y" data-a="go" data-v="add">Lägg till första</button><button class="btn o" data-a="demo">Visa exempeldata</button></div></div></div></div>`;
   const ha = live.filter((x) => x.cat === 'skog').reduce((a, x) => a + (num(x.f.ha) || 0), 0), cnt = (c) => live.filter((x) => c.includes(x.cat)).length;
   const contracts = live.flatMap((x) => x.contracts);
@@ -429,19 +703,19 @@ function vHome() {
   const rent = shown.filter((x) => x.cat === 'hyrt'), hist = S.items.filter((x) => x.cat === 'hyrt' && x.returned);
   if ((F === 'alla' || F === 'hyrt') && (rent.length || hist.length)) lists += `<section class="col g8" style="--i:${areas.length}"><div class="row between"><h2>Hyrt</h2><span class="small mut">${rent.length ? rent.length : 'Inget just nu'}</span></div>${rent.length ? `<div class="list">${rent.map((x) => rowItem(x, flagged.has(x.id))).join('')}</div>` : ''}${hist.length ? `<button class="small mut" style="align-self:flex-start;min-height:36px;text-decoration:underline" data-a="go" data-v="history">Tidigare hyrt (${hist.length})</button>` : ''}</section>`;
   const nsave = notis.filter((n) => n.save).length;
+  const banner = notis.length ? `<button class="alert press pop" style="flex-direction:row;align-items:center;gap:14px;text-align:left" data-a="go" data-v="notis"><span style="width:34px;height:34px;border-radius:99px;background:var(--y);color:var(--on-y);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none" aria-hidden="true">${notis.length}</span><span class="grow"><span class="b" style="display:block">${notis.length === 1 ? 'En sak kräver' : notis.length + ' saker kräver'} din uppmärksamhet</span><span class="small mut">${nsave ? (nsave === 1 ? 'En' : nsave) + ' med möjlig besparing' : 'Tryck för att se vad'}</span></span>${I.chev}</button>` : `<div class="row small mut" style="gap:8px">${I.spark}<span>Allt är lugnt. Appen säger till när något närmar sig.</span></div>`;
   const soonPanel = `<section class="sf pad col g6"><div class="row between"><h2>Behöver dig</h2>${notis.length ? `<span class="pill y">${notis.length}</span>` : ''}</div>
     ${notis.length ? notis.slice(0, 5).map((n) => notisCard(n, true)).join('') + (notis.length > 5 ? `<button class="small b" style="min-height:40px;text-align:left" data-a="go" data-v="notis">Visa alla ${notis.length}</button>` : '') : `<p class="small mut" style="padding:8px 0">Allt är lugnt. Appen säger till när något närmar sig.</p>`}
     ${nsave ? `<button class="small" style="text-align:left;background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px" data-a="go" data-v="notis">${nsave === 1 ? 'En av dem' : nsave + ' av dem'} kan spara dig pengar.</button>` : ''}</section>`;
   return `<div class="wrap">${top}
-    ${DEMO ? `<p class="small mut" style="margin:-12px 0 20px">Demo med påhittad data. <button class="b" style="text-decoration:underline;min-height:32px;color:var(--ink)" data-a="demo">Återställ demon</button></p>` : S.demo ? `<p class="small mut" style="margin:-12px 0 20px">Du tittar på exempeldata. <button class="b" style="text-decoration:underline;min-height:32px;color:var(--ink)" data-a="go" data-v="settings">Rensa och börja på riktigt</button></p>` : ''}
-    <div class="dash">
+    ${DEMO ? `<p class="small mut" style="margin:-12px 0 20px">Demo med påhittad data. <button class="b" style="text-decoration:underline;min-height:32px;color:var(--ink)" data-a="demo">Återställ demon</button></p>` : ''}
+    <div class="col g24">
       <div class="col g24">
+        ${banner}
         ${tiles.length ? `<div class="bento rise">${tiles.slice(0, 5).map(([k, n, l], i) => `<button class="tile press${i === 0 ? ' big' : ''}${F === k ? ' sel' : ''}" style="--i:${i}" data-a="filter" data-v="${F === k ? 'alla' : k}"><span class="small" style="font-weight:600;${i === 0 ? '' : 'visibility:hidden'}">Totalt</span><span><span class="n num" style="display:block">${n}</span><span class="small">${l}</span></span></button>`).join('')}</div>` : ''}
-        <div class="only-m">${soonPanel}</div>
         ${filters.length > 2 ? `<div class="chips">${filters.map(([k, l]) => `<button class="chip${F === k ? ' on' : ''}" data-a="filter" data-v="${k}">${l}</button>`).join('')}</div>` : ''}
-        <div class="col g24 rise">${lists || '<p class="mut">Inget i den här kategorin.</p>'}</div>
+        <div class="areas rise">${lists || '<p class="mut">Inget i den här kategorin.</p>'}</div>
       </div>
-      <div class="aside sticky hide-m">${soonPanel}</div>
     </div></div>`;
 }
 
@@ -449,23 +723,29 @@ function vAdd() {
   const live = S.items.filter((x) => !x.returned);
   const order = CAT_KEYS.filter((k) => S.profile.cats.includes(k) || S.items.some((x) => x.cat === k)).concat(CAT_KEYS.filter((k) => !S.profile.cats.includes(k) && !S.items.some((x) => x.cat === k)));
   return `<div class="narrow">${head('Lägg till')}<div class="col g16 rise">
-    ${live.length ? `<button class="press" style="--i:0;text-align:left;padding:20px;border-radius:var(--r);background:var(--y);color:var(--on-y)" data-a="scanstart"><span class="row"><span style="width:44px;height:44px;border-radius:13px;background:var(--on-y);color:var(--y);display:flex;align-items:center;justify-content:center;flex:none">${I.cam}</span><span><span class="b" style="display:block;font-size:17px">Fota ett papper</span><span class="small">Kvitto, avtal, avverkning eller skogsbruksplan. Appen uppdaterar rätt sak.</span></span></span></button>` : ''}
+    ${true ? `<button class="press" style="--i:0;text-align:left;padding:20px;border-radius:var(--r);background:var(--y);color:var(--on-y)" data-a="scanstart"><span class="row"><span style="width:44px;height:44px;border-radius:13px;background:var(--on-y);color:var(--y);display:flex;align-items:center;justify-content:center;flex:none">${I.cam}</span><span><span class="b" style="display:block;font-size:17px">Fota ett papper</span><span class="small">Kvitto, avtal, avverkning eller skogsbruksplan. Bilden lämnar aldrig telefonen.</span></span></span></button>` : ''}
+    <button class="small b" style="--i:1;min-height:44px;text-decoration:underline;align-self:flex-start" data-a="guide">Visa vilka papper jag ska ta fram</button>
     <p class="small b" style="--i:1;margin-top:8px">Ny sak</p>
     <div class="list" style="--i:2">${order.map((k) => `<button class="li" data-a="newcat" data-v="${k}"><span class="badge">${CATS[k].short}</span><span class="grow"><span class="b" style="display:block">${CATS[k].label}</span><span class="small mut">${CATS[k].hint}</span></span>${I.chev}</button>`).join('')}</div></div></div>`;
 }
 
-const fieldInput = (d, val, pre = 'f-') => {
+const fieldInput = (d, val, pre = 'f-', found = false, help = '') => {
   const [k, label, type, unit] = d, id = pre + k;
   const input = `<input id="${id}" name="${k}" ${type === 'num' ? 'inputmode="decimal"' : ''} type="${type === 'date' ? 'date' : 'text'}" value="${esc(val ?? '')}">`;
-  return `<div class="field"><label for="${id}">${label}</label>${unit ? `<div class="unit">${input}<em>${unit}</em></div>` : input}<span class="err">Skriv en siffra, till exempel 12 eller 4,5.</span></div>`;
+  return `<div class="field${found ? ' found' : ''}"><label for="${id}">${label}${found ? ' <span class="pill y" style="margin-left:6px">Hittat i pappret</span>' : ''}</label>${unit ? `<div class="unit">${input}<em>${unit}</em></div>` : input}${help ? `<span class="small mut">${help}</span>` : ''}<span class="err">Skriv en siffra, till exempel 12 eller 4,5.</span></div>`;
 };
 function vNew() {
-  const c = CATS[U.newCat], areas = [...new Set(S.items.filter((x) => x.cat !== 'hyrt').map((x) => x.area).filter(Boolean))];
-  return `<div class="narrow">${head('Ny: ' + c.label.toLowerCase(), 'add', c.hint)}<form class="col g16" data-form="newitem" novalidate>
-    <div class="field"><label for="n-name">Namn</label><input id="n-name" name="name" required placeholder="${U.newCat === 'skog' ? 't.ex. Norrskogen' : U.newCat === 'hyrt' ? 't.ex. Grävmaskin' : 't.ex. ' + c.hint.split(',')[0]}"><span class="err">Ge den ett namn.</span></div>
-    ${U.newCat !== 'hyrt' ? `<div class="field"><label for="n-area">Område</label><select id="n-area" name="area">${areas.map((a) => `<option>${esc(a)}</option>`).join('')}<option value="__new" ${areas.length ? '' : 'selected'}>Nytt område …</option></select><span class="small mut">Sakerna grupperas efter område på översikten.</span></div>
-    <div class="field" id="n-newarea" ${areas.length ? 'hidden' : ''}><label for="n-area2">Namn på området</label><input id="n-area2" name="area2" placeholder="t.ex. Hemmet eller Skogen norr"></div>` : ''}
-    <div class="grid2 col g16">${c.fields.map((d) => fieldInput(d, '', 'n-')).join('')}</div>
+  const k = U.newCat, c = CATS[k], g = GUIDE[k], areas = [...new Set(S.items.filter((x) => !['hyrt', 'maskin', 'fordon'].includes(x.cat)).map((x) => x.area).filter(Boolean))];
+  const keyF = c.fields.filter((d) => g.key.includes(d[0])), rest = c.fields.filter((d) => !g.key.includes(d[0]));
+  const def = DEF_AREA[k], hasDef = areas.includes(def), fixedArea = ['hyrt', 'maskin', 'fordon'].includes(k);
+  return `<div class="narrow">${head('Ny: ' + c.label.toLowerCase(), U.fromOb ? 'start' : 'add', c.hint)}<form class="col g16" data-form="newitem" novalidate>
+    <button type="button" class="obscanbar press" data-a="quickscan" data-v="${k}"><span class="obscanic">${I.cam}</span><span class="grow"><span class="b" style="display:block">Har du pappret framme?</span><span class="small">Skriv ett namn och fota, så fyller appen i resten.</span></span>${I.chev}</button>
+    <div class="field"><label for="n-name">Vad kallar du den?</label><input id="n-name" name="name" required placeholder="${namePh(k)}" value="${esc(U.newName || '')}" autocomplete="off"><span class="err">Ge den ett namn.</span></div>
+    ${keyF.map((d) => fieldInput(d, '', 'n-', false, HELP[d[0]] || '')).join('')}
+    <details class="sf guide"><summary><span class="b grow">Fler uppgifter, valfritt</span><svg class="ncar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="col g16" style="padding:0 16px 16px">
+      ${fixedArea ? `<p class="small mut">${k === 'hyrt' ? 'Hamnar under Hyrt.' : 'Maskiner och fordon samlas i en egen grupp utan plats, så appen aldrig visar var de står.'}</p>` : `<div class="field"><label for="n-area">Grupp på översikten</label><select id="n-area" name="area">${areas.map((a) => `<option ${a === def ? 'selected' : ''}>${esc(a)}</option>`).join('')}<option value="__new" ${hasDef ? '' : 'selected'}>Ny grupp …</option></select></div>
+      <div class="field" id="n-newarea" ${hasDef ? 'hidden' : ''}><label for="n-area2">Namn på gruppen</label><input id="n-area2" name="area2" value="${esc(hasDef ? '' : def)}" placeholder="t.ex. Hemmet eller Skogen norr…"></div>`}
+      ${rest.map((d) => fieldInput(d, '', 'n-', false, HELP[d[0]] || '')).join('')}</div></details>
     <p class="small mut">Fyll i det du vet. Resten kan du fota in senare.</p>
     <button class="btn y full" type="submit">Spara</button></form></div>`;
 }
@@ -475,8 +755,9 @@ function vDetail() {
   const c = CATS[it.cat], tab = U.tab, fr = U.fresh && U.fresh.item === it.id ? U.fresh : null, isF = (k) => !!(fr && fr.keys.includes(k));
   const ins = insights(it), alerts = ins.filter((n) => n.lvl === 'attn' && !S.dismissed[n.id]), tips = ins.filter((n) => n.lvl !== 'attn' || S.dismissed[n.id]);
   const open = it.todos.filter((t) => !t.done).length;
-  const tabs = [['over', 'Översikt'], ['two', c.tab], ['priv', 'Privat'], ['todo', 'Att göra' + (open ? ' ' + open : '')], ['notes', 'Anteckningar'], ['contacts', 'Kontakter']];
-  let aside = alerts.map((n) => `<div class="alert pop"><div class="row between"><span class="small b">${esc(n.kind || 'Kräver uppmärksamhet')}</span><span class="small b num">${n.date ? esc(when(n.date)) : 'Nu'}</span></div><p class="b">${esc(n.title)}</p><p class="small">${esc(n.body)}</p>${n.save ? `<p class="small row" style="align-items:flex-start;gap:8px;margin-top:2px">${I.bulb}<span><b>Möjlig besparing.</b> ${esc(n.save)}</span></p>` : ''}<div class="row g8" style="margin-top:8px">${n.act === 'return' ? `<button class="btn y" style="min-height:42px" data-a="return">Lämna tillbaka</button>` : n.note ? `<button class="btn y" style="min-height:42px" data-a="note2todo" data-v="${esc(n.id)}" data-i="${it.id}">Lägg i att göra</button>` : ''}<button class="btn o" style="min-height:42px" data-a="dismiss" data-v="${esc(n.id)}">Klar</button></div></div>`).join('');
+  const tabs = [['over', 'Översikt'], ['two', c.tab], ['priv', 'Kostnader'], ['todo', 'Att göra' + (open ? ' ' + open : '')], ['notes', 'Anteckningar'], ['contacts', 'Kontakter']];
+  const alertList = alerts.map((n) => `<div class="alert pop"><div class="row between"><span class="small b">${esc(n.kind || 'Kräver uppmärksamhet')}</span><span class="small b num">${n.date ? esc(when(n.date)) : 'Nu'}</span></div><p class="b">${esc(n.title)}</p><p class="small">${esc(n.body)}</p>${n.save ? `<p class="small row" style="align-items:flex-start;gap:8px;margin-top:2px">${I.bulb}<span><b>Möjlig besparing.</b> ${esc(n.save)}</span></p>` : ''}<div class="row g8" style="margin-top:8px">${n.act === 'return' ? `<button class="btn y" style="min-height:42px" data-a="return">Lämna tillbaka</button>` : n.note ? `<button class="btn y" style="min-height:42px" data-a="note2todo" data-v="${esc(n.id)}" data-i="${it.id}">Lägg i att göra</button>` : ''}<button class="btn o" style="min-height:42px" data-a="dismiss" data-v="${esc(n.id)}">Klar</button></div></div>`).join('');
+  let aside = alerts.length ? `<button class="alert press" style="flex-direction:row;align-items:center;gap:12px;text-align:left" data-a="togglealerts" aria-expanded="${!!U.showAlerts}"><span style="width:30px;height:30px;border-radius:99px;background:var(--y);color:var(--on-y);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none" aria-hidden="true">${alerts.length}</span><span class="grow"><span class="b" style="display:block">${alerts.length === 1 ? 'En sak kräver' : alerts.length + ' saker kräver'} uppmärksamhet</span><span class="small mut">${U.showAlerts ? 'Tryck för att dölja' : esc(alerts[0].title)}</span></span><span style="transform:rotate(${U.showAlerts ? 90 : 0}deg);transition:transform .2s;display:flex">${I.chev}</span></button>${U.showAlerts ? alertList : ''}` : '';
   if (tips.length) aside += `<section class="sf pad col g6"><div class="row g8">${I.spark}<h2>Smart koll</h2></div>${tips.map((n) => `<button class="tip${n.avd && U.hl === n.avd ? ' on' : ''}" ${n.avd ? `data-a="hl" data-v="${n.avd}"` : n.act === 'plan' ? 'data-a="scanfor" data-v="plan"' : n.note ? 'data-a="tab" data-v="notes"' : ''}><span class="small mut" style="display:block">${esc(n.kind || '')}</span><span class="b" style="display:block;font-size:15px">${esc(n.title)}</span><span class="small mut">${esc(n.body)}</span></button>`).join('')}</section>`;
   if (it.cat === 'skog' && it.avd.length) aside += avdBar(it);
   if (it.cat === 'hyrt' && !it.returned) {
@@ -490,7 +771,8 @@ function vDetail() {
     main += `<div class="only-m col g16">${aside}</div>`;
     main += `<section class="sf" style="padding:4px 20px">${c.fields.map((d) => kv(d[1], fv(it, d), 'editfield', isF('f:' + d[0]), `data-v="${d[0]}"`)).join('')}${it.custom.map((r, i) => kv(r[0], r[1], 'editcustom', isF('c:' + i), `data-v="${i}"`)).join('')}<button class="kv b" style="color:var(--ink)" data-a="sheet" data-v="custom">+ Lägg till uppgift</button></section>`;
     main += `<section class="col g8"><div class="row between"><h2>Avtal</h2><span class="small mut num">${it.contracts.length || ''}</span></div>${it.contracts.length ? `<div class="list">${it.contracts.map((ct) => `<button class="li${isF('ct:' + ct.id) ? ' hot' : ''}" data-a="editcontract" data-v="${ct.id}"><span class="grow"><span class="b" style="display:block">${esc(ct.namn || ct.typ)}</span><span class="small mut">${esc([ct.lev, ct.slut ? 'löper ut ' + fmtD(ct.slut, 'always') : '', ct.kostnad ? nf(ct.kostnad) + ' kr/mån' : ''].filter(Boolean).join(' · '))}</span></span>${I.chev}</button>`).join('')}</div>` : ''}<button class="btn ghost" data-a="sheet" data-v="contract">+ Lägg till avtal</button></section>`;
-    main += `<section class="col g8"><h2>Dokument</h2>${it.docs.length ? `<div class="list">${it.docs.map((d) => `<div class="li${isF('d:' + d.id) ? ' hot' : ''}">${d.thumb ? `<img class="thumb" src="${d.thumb}" alt="">` : `<span class="badge">${I.file}</span>`}<span class="grow"><span class="b" style="display:block;font-size:15px">${esc(d.name)}</span><span class="small mut">${fmtD(d.date, 'always')}</span></span></div>`).join('')}</div>` : '<p class="small mut">Inga dokument än. Fota ett papper så hamnar det här.</p>'}</section>`;
+    main += `<section class="col g8"><h2>Dokument</h2>${it.docs.length ? `<div class="list">${it.docs.map((d) => `<div class="li${isF('d:' + d.id) ? ' hot' : ''}">${d.thumb ? `<img class="thumb" src="${d.thumb}" alt="" width="44" height="44" loading="lazy">` : `<span class="badge">${I.file}</span>`}<span class="grow"><span class="b" style="display:block;font-size:15px">${esc(d.name)}</span><span class="small mut">${fmtD(d.date, 'always')}</span></span></div>`).join('')}</div>` : '<p class="small mut">Inga dokument än. Fota ett papper så hamnar det här.</p>'}</section>`;
+    main += linkSection(it);
     main += `<button class="small mut" style="align-self:flex-start;min-height:44px;text-decoration:underline" data-a="sheet" data-v="delete">Ta bort ${esc(it.name)}</button>`;
   }
   if (tab === 'two') {
@@ -499,7 +781,7 @@ function vDetail() {
       it.avd.forEach((a) => { by[a.sp] = (by[a.sp] || 0) + (num(a.ha) || 0); });
       const col = { gran: 'var(--g1)', tall: 'var(--g2)', lov: 'var(--y)', bland: '#C2A06A' };
       if (it.avd.length) main += `<section class="sf pad col g8"><h2>Trädslag</h2><div class="bar">${Object.entries(by).map(([k, v]) => `<span style="width:${v / tot * 100}%;background:${col[k]}"></span>`).join('')}</div><div class="row wrapr small" style="gap:14px">${Object.entries(by).map(([k, v]) => `<span class="row" style="gap:6px"><span style="width:10px;height:10px;border-radius:3px;background:${col[k]}"></span>${SPECIES[k]} <span class="num">${Math.round(v / tot * 100)} %</span></span>`).join('')}</div></section><div class="only-m">${avdBar(it)}</div>`;
-      main += `<section class="col g8"><h2>Avdelningar</h2>${it.avd.length ? `<div class="list">${it.avd.map((a) => `<button class="li${isF('a:' + a.id) ? ' hot' : ''}" data-a="editavd" data-v="${a.id}"><span class="grow"><span class="b" style="display:block">${esc(a.namn)}</span><span class="small mut">${esc([nf(a.ha) + ' ha', a.age !== '' && a.age != null ? a.age + ' år' : '', SPECIES[a.sp], a.last].filter(Boolean).join(' · '))}</span></span>${I.chev}</button>`).join('')}</div>` : ''}<button class="btn ghost" data-a="sheet" data-v="avd">+ Lägg till avdelning</button>
+      main += `<section class="col g8"><div class="row between"><h2>Avdelningar</h2><button class="small b" style="min-height:40px;text-decoration:underline" data-a="sheet" data-v="avdpaste">Klistra in från planen</button></div>${it.avd.length ? `<div class="list">${it.avd.map((a) => `<button class="li${isF('a:' + a.id) ? ' hot' : ''}" data-a="editavd" data-v="${a.id}"><span class="grow"><span class="b" style="display:block">${esc(a.namn)}</span><span class="small mut">${esc([nf(a.ha) + ' ha', a.age !== '' && a.age != null ? a.age + ' år' : '', SPECIES[a.sp], a.last].filter(Boolean).join(' · '))}</span></span>${I.chev}</button>`).join('')}</div>` : ''}<button class="btn ghost" data-a="sheet" data-v="avd">+ Lägg till avdelning</button>
         <p class="small mut">Råden bygger på riktvärden för ålder och trädslag. Stäm alltid av med din skogsinspektor innan du avverkar.</p></section>`;
     } else {
       if (it.cat === 'maskin' || it.cat === 'fordon') main += `<section class="sf" style="padding:4px 20px">${c.fields.filter((d) => ['timmar', 'intervall', 'servTim', 'servDatum', 'mil', 'besikt'].includes(d[0])).map((d) => kv(d[1], fv(it, d), 'editfield', isF('f:' + d[0]), `data-v="${d[0]}"`)).join('')}</section>`;
@@ -507,8 +789,8 @@ function vDetail() {
     }
   }
   if (tab === 'priv') {
-    if (S.lock && !U.unlocked) main += `<section class="sf col" style="align-items:center;text-align:center;padding:36px 24px;gap:12px"><div class="badge" style="width:56px;height:56px;border-radius:18px">${I.lock}</div><p class="b">Priser och privata uppgifter</p><p class="small mut">Låst med Face ID, Touch ID eller enhetens kod.</p><button class="btn d" data-a="unlock">Lås upp</button></section>`;
-    else main += `${!S.lock ? `<p class="small mut">Tips: slå på låset under Inställningar så kräver den här fliken Face ID.</p>` : ''}<section class="sf" style="padding:4px 20px">${it.priv.map((r, i) => kv(r[0], r[1], 'editpriv', isF('p:' + i), `data-v="${i}"`)).join('')}<button class="kv b" style="color:var(--ink)" data-a="sheet" data-v="priv">+ Lägg till pris eller privat uppgift</button></section>`;
+    if (S.lock && !U.unlocked) main += `<section class="sf col" style="align-items:center;text-align:center;padding:36px 24px;gap:12px"><div class="badge" style="width:56px;height:56px;border-radius:18px">${I.lock}</div><p class="b">Kostnader</p><p class="small mut">Låst med Face ID, Touch ID eller enhetens kod.</p><button class="btn d" data-a="unlock">Lås upp</button></section>`;
+    else main += `${!S.lock ? `<p class="small mut">Vad saker kostar i drift: service, reparationer, el och liknande. Skriv aldrig kontonummer, lån eller personnummer här.</p>` : ''}<section class="sf" style="padding:4px 20px">${it.priv.map((r, i) => kv(r[0], r[1], 'editpriv', isF('p:' + i), `data-v="${i}"`)).join('')}<button class="kv b" style="color:var(--ink)" data-a="sheet" data-v="priv">+ Lägg till kostnad</button></section>`;
   }
   if (tab === 'todo') main += (it.todos.length ? `<div class="list">${it.todos.map((t) => `<button class="li" data-a="todo" data-v="${t.id}"><span class="check${t.done ? ' on' : ''}">${t.done ? I.ok : ''}</span><span class="grow"><span style="display:block;font-weight:500;${t.done ? 'text-decoration:line-through;opacity:.5' : ''}">${esc(t.text)}</span>${t.date || t.fromNote ? `<span class="small mut">${esc([t.date ? when(t.date) : '', t.fromNote ? 'från anteckning' : ''].filter(Boolean).join(' · '))}</span>` : ''}</span></button>`).join('')}</div>` : '') + `<button class="btn ghost" data-a="sheet" data-v="todo">+ Lägg till att göra</button>`;
   if (tab === 'notes') main += `<div class="field"><label for="notes">Mina anteckningar</label><textarea id="notes" rows="10" data-bindi="notes" placeholder="Allt som är bra att komma ihåg. Skriver du ett datum, till exempel Besiktning 14 mars, så påminner appen.">${esc(it.notes)}</textarea><span class="small mut">Sparas medan du skriver. Datum som 14 mars, 14/3 eller 2027-03-14 blir påminnelser.</span></div><div id="notefound">${noteFound(it)}</div>`;
@@ -523,6 +805,15 @@ function noteFound(it) {
   if (!found.length) return '';
   return `<section class="sf pad col g6 pop"><div class="row g8">${I.spark}<h2>Appen hittade ${found.length === 1 ? 'ett datum' : found.length + ' datum'}</h2></div>${found.map((n) => `<div class="tip row between" style="gap:12px"><span class="grow"><span class="b num" style="display:block;font-size:14px">${fmtD(n.date, 'always')}${Math.abs(daysTo(n.date)) < 14 ? ' · ' + esc(when(n.date)) : ''}</span><span class="small mut">${esc(n.text)}</span></span>${linked.has(n.id) ? '<span class="pill">I att göra</span>' : daysTo(n.date) < -1 ? '<span class="pill">Passerat</span>' : `<button class="chip" style="min-height:36px;font-size:13px" data-a="note2todo" data-v="${esc(n.id)}" data-i="${it.id}">Lägg i att göra</button>`}</div>`).join('')}<p class="small mut" style="margin-top:6px">Inom en vecka hamnar de under Behöver dig.</p></section>`;
 }
+const OUTLINKS = {
+  fordon: (it) => { const reg = String(it.f.reg || '').replace(/\s/g, '').toUpperCase(); return [
+    reg ? ['sms:71640?&body=' + encodeURIComponent('bes.' + reg), 'Besiktning via sms', 'Gratis sms från Transportstyrelsen med besiktningsuppgifter för ' + reg + '.'] : null,
+    ['https://www.transportstyrelsen.se/sv/vagtrafik/fordon/fordons-agaruppgift/sok-fordons-och-agaruppgifter/', 'Transportstyrelsen', 'Fordonsuppgifter, besiktning och skatt' + (reg ? '. Sök på ' + reg + '.' : '.')]].filter(Boolean); },
+  skog: (it) => [['https://minkarta.lantmateriet.se/', 'Lantmäteriets karta', 'Se gränser' + (it.f.bet ? ' för ' + it.f.bet : '') + '. Gratis.'], ['https://www.skogsstyrelsen.se/mina-sidor/', 'Skogsstyrelsen, Mina sidor', 'Dina avverkningsanmälningar och ärenden. Logga in med BankID.']],
+  mark: (it) => [['https://minkarta.lantmateriet.se/', 'Lantmäteriets karta', 'Se gränser' + (it.f.bet ? ' för ' + it.f.bet : '') + '. Gratis.']],
+  bygg: (it) => [['https://minkarta.lantmateriet.se/', 'Lantmäteriets karta', 'Se tomtgränser' + (it.f.bet ? ' för ' + it.f.bet : '') + '.']]
+};
+const linkSection = (it) => { const L = OUTLINKS[it.cat] ? OUTLINKS[it.cat](it) : []; if (!L.length) return ''; return `<section class="col g8"><h2>Kolla själv, gratis</h2><div class="list">${L.map(([href, t, sub]) => `<a class="li" href="${esc(href)}" target="_blank" rel="noopener"><span class="grow"><span class="b" style="display:block">${esc(t)}</span><span class="small mut">${esc(sub)}</span></span>${I.chev}</a>`).join('')}</div></section>`; };
 function avdBar(it) {
   const tot = it.avd.reduce((a, x) => a + (num(x.ha) || 0), 0) || 1, ins = insights(it);
   const colFor = (a) => { const i = ins.find((n) => n.avd === a.id); if (!i) return 'var(--sub)'; return i.id.startsWith('as:') || i.id.startsWith('aat:') ? 'var(--y)' : 'var(--g2)'; };
@@ -541,41 +832,148 @@ const SCANF = {
   annat: () => [['namn', 'Vad är det?', 'text', '', '']],
   plan: (it) => [['vol', 'Virkesförråd totalt', 'num', 'm³sk', it.f.vol], ['tillv', 'Tillväxt', 'num', 'm³sk/år', it.f.tillv]]
 };
-function scanField(d) {
+function scanField(d, found = false) {
   const [k, label, type, unit, val, opts] = d, id = 's-' + k;
-  if (type === 'select') return `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${k}">${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
-  return fieldInput([k, label, type, unit], val, 's-');
+  if (type === 'select') return `<div class="field${found ? ' found' : ''}"><label for="${id}">${label}${found ? ' <span class="pill y" style="margin-left:6px">Hittat i pappret</span>' : ''}</label><select id="${id}" name="${k}">${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(val) ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
+  return fieldInput([k, label, type, unit], val, 's-', found);
 }
 function vScan() {
   const sc = U.scan, it = sc.item ? getItem(sc.item) : null;
   const top = (t) => `<div class="row" style="margin-bottom:22px"><button class="ib" data-a="scanclose" aria-label="Stäng">${I.x}</button><h1 style="font-size:24px">${t}</h1></div>`;
   let h = '';
-  if (sc.step === 'item') h = top('Vad gäller pappret?') + `<div class="list rise">${S.items.filter((x) => !x.returned).map((x) => `<button class="li" data-a="scanitem" data-v="${x.id}"><span class="badge">${CATS[x.cat].short}</span><span class="grow"><span class="b" style="display:block">${esc(x.name)}</span><span class="small mut">${esc(x.area || CATS[x.cat].label)}</span></span>${I.chev}</button>`).join('')}</div>`;
-  else if (sc.step === 'type') h = top('Fota pappret') + `<div class="col g16">
+  if (sc.step === 'item') h = top('Vad gäller pappret?') + `<div class="col g16 rise">${privacyNote()}${S.items.some((x) => !x.returned) ? '' : '<p class="mut">Du har inte lagt in något än. Välj vad pappret gäller, så skapas det.</p>'}</div><p class="small b" style="margin:18px 0 8px">Något nytt</p><div class="chips" style="margin-bottom:18px">${CAT_KEYS.map((k) => `<button class="chip" data-a="quickadd" data-v="${k}">+ ${CATS[k].label}</button>`).join('')}</div><div class="list rise">${S.items.filter((x) => !x.returned).map((x) => `<button class="li" data-a="scanitem" data-v="${x.id}"><span class="badge">${CATS[x.cat].short}</span><span class="grow"><span class="b" style="display:block">${esc(x.name)}</span><span class="small mut">${esc(x.area || CATS[x.cat].label)}</span></span>${I.chev}</button>`).join('')}</div>`;
+  else if (sc.step === 'type') h = top('Fota pappret') + `<div class="col g16">${privacyNote(sc)}${aiAvail() ? `<label class="aichoice"><input type="checkbox" data-scanai ${sc.noAi ? '' : 'checked'}><span class="grow"><b>Läs med AI-hjälpen</b><span class="small mut" style="display:block">Bara text skickas, utan personnummer och kontonummer. Bocka ur så läses pappret bara i telefonen.</span></span></label>` : ''}
     <label class="scanbox press" for="s-photo" style="cursor:pointer;${sc.photo ? `background:center/cover url(${sc.photo})` : ''}">${sc.photo ? '' : `<span class="col" style="align-items:center;gap:8px"><span style="width:56px;height:56px;border-radius:18px;background:var(--y);color:var(--on-y);display:flex;align-items:center;justify-content:center">${I.cam}</span><span class="b">Ta en bild</span><span class="small mut">eller välj från biblioteket. Valfritt.</span></span>`}</label>
     <input id="s-photo" type="file" accept="image/*" capture="environment" hidden data-photo>
+    ${it.cat === 'skog' && sc.photo && sc.ocr && sc.ocr.state === 'done' ? (aiAvail() && !sc.noAi ? `<label class="btn o" for="s-photo2" style="cursor:pointer">+ Fota nästa sida${sc.pages > 1 ? ' · ' + sc.pages + ' sidor lästa' : ''}</label><input id="s-photo2" type="file" accept="image/*" capture="environment" hidden data-photo2><p class="small mut">Fota alla sidor med avdelningar, så skapar AI-hjälpen dem åt dig.</p>` : `<p class="small mut row" style="gap:8px;align-items:flex-start">${I.spark}<span>Med Plus läser appen alla avdelningar i skogsbruksplanen åt dig, sida för sida.</span></p>`) : ''}
+    ${sc.ocr ? `<div class="row small" style="gap:10px;background:var(--sub);border-radius:14px;padding:12px 14px">${I.spark}<span class="grow">${sc.ocr.state === 'running' ? 'Läser texten i bilden … ' + Math.round(sc.ocr.progress * 100) + ' %' : sc.ocr.state === 'done' ? (sc.guess ? 'Texten är läst. Det ser ut som ' + DOCS[sc.guess].toLowerCase() + '.' : 'Texten är läst. Välj vad det är för papper.') : 'Kunde inte läsa texten. Du fyller i själv.'}</span></div>` : ''}
+    <details class="sf guide"><summary><span class="b grow">Vad lönar sig att fota?</span><svg class="ncar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="col g8 small" style="padding:0 16px 16px"><p><b>Fungerar bra:</b> servicekvitton, arbetsordrar, fakturor och första sidan på avtal. Tryckt text med datum, timmar och belopp.</p><p><b>Skriv hellre in:</b> handskrivna lappar, kartor och hela skogsbruksplaner. Avdelningarna klistrar du in från planen under fliken Skog.</p><p><b>Så blir bilden bra:</b> rakt ovanifrån, bra ljus och hela papperet i bild.</p><p class="mut">Fota inte papper med personnummer eller kontonummer synliga.</p></div></details>
     <p class="small b">Vad är det för papper? Gäller ${esc(it.name)}</p>
-    <div class="list">${CATS[it.cat].docs.map((k) => `<button class="li" style="min-height:56px" data-a="scantype" data-v="${k}"><span class="grow b">${DOCS[k]}</span>${I.chev}</button>`).join('')}</div></div>`;
-  else if (sc.step === 'reading') h = top(DOCS[sc.type]) + `<div class="scanbox" style="${sc.photo ? `background:center/cover url(${sc.photo})` : ''}"><div class="scanline"></div>${sc.photo ? '' : '<span class="mut">Läser …</span>'}</div><p class="b" style="text-align:center;margin-top:16px">Sorterar in i ${esc(it.name)} …</p>`;
+    <div class="list">${CATS[it.cat].docs.map((k) => `<button class="li${sc.guess === k ? ' hot' : ''}" style="min-height:56px" data-a="scantype" data-v="${k}"><span class="grow b">${DOCS[k]}</span>${sc.guess === k ? '<span class="pill y">Troligast</span>' : ''}${I.chev}</button>`).join('')}</div>
+    </div>`;
+  else if (sc.step === 'reading') h = top(DOCS[sc.type]) + `<div class="scanbox" style="${sc.photo ? `background:center/cover url(${sc.photo})` : ''}"><div class="scanline"></div></div><div class="col g8" style="margin-top:16px;align-items:center;text-align:center"><p class="b">Läser texten … ${sc.ocr ? Math.round(sc.ocr.progress * 100) + ' %' : ''}</p><div class="bar" style="width:220px"><span style="width:${sc.ocr ? Math.round(sc.ocr.progress * 100) : 0}%;background:var(--y);transition:width .3s"></span></div><p class="small mut">Allt sker i den här enheten. Första gången laddas läsverktyget ner, sedan går det fortare.</p></div>`;
   else if (sc.step === 'form') {
-    const defs = SCANF[sc.type](it);
-    h = top(DOCS[sc.type]) + `<form class="col g16" data-form="scanform" novalidate><div class="row" style="gap:10px;background:var(--soft);border-radius:16px;padding:14px 16px">${I.spark}<span class="small">Fyll i det som står på pappret. Bara det viktigaste, appen räknar ut resten.</span></div>
-    ${defs.map(scanField).join('')}
+    const ex = sc.extract || { fields: {}, found: [] };
+    const defs = SCANF[sc.type](it).map((d) => (ex.fields[d[0]] != null && ex.fields[d[0]] !== '' ? Object.assign([], d, { 4: ex.fields[d[0]] }) : d));
+    h = top(DOCS[sc.type]) + `<form class="col g16" data-form="scanform" novalidate><div class="row" style="gap:10px;background:var(--soft);border-radius:16px;padding:14px 16px">${I.spark}<span class="small">${ex.found.length ? 'Appen hittade ' + ex.found.length + (ex.found.length === 1 ? ' uppgift' : ' uppgifter') + ' i pappret. Kolla att de stämmer och fyll i resten.' : sc.text ? 'Appen hittade inget säkert i texten. Fyll i det viktigaste, så räknar appen ut resten.' : 'Fyll i det som står på pappret. Bara det viktigaste, appen räknar ut resten.'}</span></div>
+    ${!aiAvail() && !MIR && sc.text && ex.found.length < Math.ceil(defs.length / 2) ? `<button type="button" class="plusnudge" data-a="go" data-v="settings"><span class="plustag">Plus</span><span class="grow small">Missade appen något? Med Plus läser AI även röriga papper.</span>${I.chev}</button>` : ''}
+    ${defs.map((d) => scanField(d, ex.found.includes(d[0]))).join('')}
     ${sc.type === 'plan' ? `<h2 style="margin-top:6px">Avdelningar</h2>${sc.rows.map((r, i) => `<div class="sf pad col g8"><span class="b">Avdelning ${i + 1}</span>
-      <div class="field"><label for="r-n${i}">Namn</label><input id="r-n${i}" name="rn${i}" value="${esc(r.namn)}" placeholder="t.ex. Granskogen vid vägen"></div>
+      <div class="field"><label for="r-n${i}">Namn</label><input id="r-n${i}" name="rn${i}" value="${esc(r.namn)}" placeholder="t.ex. Granskogen vid vägen…"></div>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div class="field"><label for="r-h${i}">Hektar</label><input id="r-h${i}" name="rh${i}" inputmode="decimal" value="${esc(r.ha)}"></div><div class="field"><label for="r-a${i}">Ålder</label><input id="r-a${i}" name="ra${i}" inputmode="numeric" value="${esc(r.age)}"></div><div class="field"><label for="r-s${i}">Trädslag</label><select id="r-s${i}" name="rs${i}">${Object.entries(SPECIES).map(([k, v]) => `<option value="${k}" ${r.sp === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div></div></div>`).join('')}
       <button type="button" class="btn ghost" data-a="planrow">+ En avdelning till</button>` : ''}
     <button class="btn y full" type="submit">Fortsätt</button></form>`;
   } else if (sc.step === 'sum') h = top('Det här uppdateras') + `<div class="col g8">
     <div class="sf pad row pop"><span style="width:38px;height:38px;border-radius:99px;background:var(--y);color:var(--on-y);display:flex;align-items:center;justify-content:center;flex:none">${I.spark}</span><span><span class="b" style="display:block">${DOCS[sc.type]}</span><span class="small mut">Kopplas till ${esc(it.name)}</span></span></div>
-    <div class="list">${sc.changes.map((ch, i) => `<div class="li pop" style="animation-delay:${0.15 + i * 0.14}s"><span style="width:24px;height:24px;border-radius:99px;background:var(--y);display:flex;align-items:center;justify-content:center;flex:none">${I.ok}</span><span class="grow"><span class="small mut" style="display:block">${esc(ch.label)}</span><span class="b">${esc(ch.to)}</span>${ch.from ? `<span class="small mut" style="display:block;text-decoration:line-through">${esc(ch.from)}</span>` : ''}</span>${ch.money ? `<button class="chip" style="min-height:34px;font-size:12px;padding:0 10px" data-a="flip" data-v="${i}" aria-label="Byt var beloppet sparas">${ch.where === 'priv' ? 'Privat' : 'Översikt'}</button>` : `<span class="pill">${esc(ch.tag)}</span>`}</div>`).join('')}</div>
-    <p class="small mut pop" style="text-align:center;animation-delay:${0.2 + sc.changes.length * 0.14}s">Belopp hamnar under Privat. Tryck på etiketten för att ändra.</p>
+    <div class="list">${sc.changes.map((ch, i) => `<div class="li pop" style="animation-delay:${0.15 + i * 0.14}s"><span style="width:24px;height:24px;border-radius:99px;background:var(--y2);display:flex;align-items:center;justify-content:center;flex:none">${I.ok}</span><span class="grow"><span class="small mut" style="display:block">${esc(ch.label)}</span><span class="b">${esc(ch.to)}</span>${ch.from ? `<span class="small mut" style="display:block;text-decoration:line-through">${esc(ch.from)}</span>` : ''}</span>${ch.money ? `<button class="chip" style="min-height:34px;font-size:12px;padding:0 10px" data-a="flip" data-v="${i}" aria-label="Byt var beloppet sparas">${ch.where === 'priv' ? 'Kostnader' : 'Översikt'}</button>` : `<span class="pill">${esc(ch.tag)}</span>`}</div>`).join('')}</div>
+    <p class="small mut pop" style="text-align:center;animation-delay:${0.2 + sc.changes.length * 0.14}s">Belopp hamnar under Kostnader. Tryck på etiketten för att ändra.</p>
     <button class="btn y full pop" style="min-height:56px;animation-delay:${0.25 + sc.changes.length * 0.14}s" data-a="scansave">Spara ${sc.changes.length} ändringar</button></div>`;
   else h = `<div class="col" style="align-items:center;text-align:center;justify-content:center;min-height:70dvh;gap:16px"><div class="okring"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#1C1B18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
     <h1 class="pop" style="animation-delay:.2s">${esc(it.name)} är uppdaterad</h1><p class="mut pop" style="animation-delay:.3s;max-width:38ch">${sc.changes.length} uppgifter på plats.${sc.newIns ? ' ' + sc.newIns + (sc.newIns === 1 ? ' ny insikt.' : ' nya insikter.') : ''}</p>
-    <button class="btn d pop" style="animation-delay:.4s" data-a="scanview">Visa ${esc(it.name)}</button></div>`;
+    <button class="btn d pop" style="animation-delay:.4s" data-a="scanview">${U.fromOb ? 'Fortsätt' : 'Visa ' + esc(it.name)}</button></div>`;
   return `<div class="narrow">${h}</div>`;
 }
+/* ================= läsning av papper =================
+   1. ocrImage(): textigenkänning i webbläsaren (Tesseract, svenska). Inget skickas iväg; bara läsverktyget laddas ner första gången.
+   2. READER.read({ text, type, item }) tolkar texten och svarar { fields, found, notes }.
+      Nu: regler på enheten (localRead). Senare kan en AI-läsare läggas till i READERS med samma svar,
+      t.ex. en egen server mot en AI-tjänst eller Apples modell i en riktig app. Resten av appen behöver inte ändras. */
+const OCR_DIR = new URL('ocr/', location.href).href; /* läsverktyget ligger i appens egen mapp, inget hämtas från andra sajter */
+const OCR_SRC = OCR_DIR + 'tesseract.min.js';
+function loadOcr() { if (window.Tesseract) return Promise.resolve(window.Tesseract); return new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = OCR_SRC; sc.onload = () => res(window.Tesseract); sc.onerror = rej; document.head.appendChild(sc); }); }
+async function ocrImage(src, onProgress) {
+  const T = await loadOcr();
+  const w = await T.createWorker('swe', 1, { workerPath: OCR_DIR + 'worker.min.js', corePath: OCR_DIR, langPath: OCR_DIR + 'lang', workerBlobURL: false, logger: (m) => { if (m.status === 'recognizing text') onProgress(m.progress); } });
+  try { const { data } = await w.recognize(src); return data.text || ''; } finally { w.terminate(); }
+}
+const DOC_HINTS = { service: /service|verkstad|oljebyte|filter|arbetsorder|drifttim|reparation/gi, avverk: /virkesredovisning|avräkning|gallring|slutavverkning|m3\s?fub|m³fub|likvid|virkesköp/gi, plan: /skogsbruksplan|avdelning|bonitet|ståndortsindex|åtgärdsförslag|huggningsklass/gi, avtal: /avtal|bindningstid|uppsägning|abonnemang|försäkringsbrev|premie|avtalsperiod/gi, kvitto: /kvitto|faktura|att betala|moms|summa|kassa/gi };
+function guessType(text, it) { let best = null, top = 0; (it ? CATS[it.cat].docs : Object.keys(DOC_HINTS)).forEach((k) => { const re = DOC_HINTS[k]; if (!re) return; const n = (String(text).match(re) || []).length; if (n > top) { top = n; best = k; } }); return best; }
+const toNum = (s) => num(String(s).replace(/[\s.\u00a0](?=\d{3}\b)/g, '').replace(/:-$/, ''));
+function findDates(text) {
+  const out = [];
+  String(text).split(/\n/).forEach((line) => {
+    let m; const re = new RegExp('(\\d{4})-(\\d{1,2})-(\\d{1,2})|(\\d{1,2})[./](\\d{1,2})[./](\\d{2,4})|(\\d{1,2})\\s+(' + MONRE + ')\\.?\\s+(\\d{4})', 'gi');
+    while ((m = re.exec(line))) {
+      let d = null;
+      if (m[1]) d = new Date(+m[1], +m[2] - 1, +m[3]);
+      else if (m[4]) { let y = +m[6]; if (y < 100) y += 2000; d = new Date(y, +m[5] - 1, +m[4]); }
+      else if (m[7]) d = new Date(+m[9], monIdx(m[8]), +m[7]);
+      if (d && !isNaN(d) && d.getFullYear() > 1990 && d.getFullYear() < 2100) out.push({ iso: isoOf(d), line: line.toLowerCase() });
+    }
+  });
+  return out;
+}
+function findAmounts(text) {
+  const out = [], re = /(\d{1,3}(?:[ .\u00a0]\d{3})+|\d+)(?:,(\d{2}))?\s*(kr|sek|:-)/gi;
+  String(text).split(/\n/).forEach((line) => { let m; while ((m = re.exec(line))) { const v = toNum(m[1]); if (v != null) out.push({ v, line: line.toLowerCase() }); } });
+  return out;
+}
+const pickAmount = (am, words) => { const hit = am.filter((a) => words.test(a.line)); const pool = hit.length ? hit : am; return pool.length ? Math.max(...pool.map((a) => a.v)) : null; };
+function localRead({ text, type, item }) {
+  const t = String(text || ''), low = t.toLowerCase(), f = {}, dates = findDates(t), am = findAmounts(t);
+  const firstNum = (re) => { const m = t.match(re); return m ? toNum(m[1]) : null; };
+  const today0 = todayIso();
+  if (type === 'service') {
+    const past = dates.filter((d) => d.iso <= today0).sort((a, b) => b.iso.localeCompare(a.iso)); if (past[0]) f.datum = past[0].iso;
+    const h = firstNum(/(?:drifttim\w*|timmar|tim\.?|mätarställning|h-mätare)[^\d]{0,12}(\d[\d .]{1,7})/i) ?? firstNum(/(\d[\d .]{2,7})\s*(?:h|tim)\b/i);
+    if (item && item.cat === 'maskin' && h) f.timmar = h;
+    const km = firstNum(/(\d[\d .]{2,8})\s*km\b/i); if (item && item.cat === 'fordon' && km) f.mil = km;
+    const work = t.split(/\n/).map((l) => l.trim()).filter((l) => /olj|filter|byt|slang|service|reparer|bromsar|däck|smörj/i.test(l) && !/\bAB\b|arbetsorder|faktura/i.test(l) && l.length < 80).slice(0, 4);
+    if (work.length) f.utfort = work.join(', ').replace(/\s+/g, ' ').slice(0, 120);
+    const k = pickAmount(am, /summa|att betala|totalt|belopp/); if (k) f.kostnad = k;
+  }
+  if (type === 'avverk') {
+    const a = (low.match(/slutavverkning|gallring|röjning|plantering/) || [])[0]; if (a) f.atgard = a[0].toUpperCase() + a.slice(1);
+    const past = dates.filter((d) => d.iso <= today0).sort((x, y) => y.iso.localeCompare(x.iso)); if (past[0]) f.datum = past[0].iso;
+    const u = firstNum(/(\d[\d .]{0,8}(?:,\d+)?)\s*m(?:3|³)?\s?fub/i); if (u) f.uttag = u;
+    const l = pickAmount(am, /likvid|netto|utbetal|summa|att erhålla/); if (l) f.likvid = l;
+    const an = low.match(/avd(?:elning)?\.?\s*(\d{1,3})/); if (an && item) { const hit = item.avd.find((x) => new RegExp('\\b' + an[1] + '\\b').test(x.namn)); if (hit) f.avd = hit.id; }
+  }
+  if (type === 'plan') {
+    const v = firstNum(/(?:virkesförråd|totalt)[^\d]{0,20}(\d[\d .]{2,8})\s*m(?:3|³)?\s?sk/i) ?? firstNum(/(\d[\d .]{2,8})\s*m(?:3|³)?\s?sk\b/i); if (v) f.vol = v;
+    const g = firstNum(/(?:tillväxt)[^\d]{0,20}(\d[\d .]{1,7})/i); if (g) f.tillv = g;
+  }
+  if (type === 'avtal') {
+    const typ = /kwh|elavtal|elhandel|elpris/.test(low) ? 'El' : /bredband|fiber|mbit/.test(low) ? 'Bredband' : /försäkring|premie/.test(low) ? 'Försäkring' : /uthyr|hyresavtal|hyra/.test(low) ? 'Hyra' : /arrende/.test(low) ? 'Arrende' : /lån|ränta|kredit/.test(low) ? 'Lån' : null;
+    if (typ) { f.typ = typ; f.namn = typ === 'El' ? 'Elavtal' : typ === 'Försäkring' ? 'Försäkring' : typ; }
+    const co = t.match(/([A-ZÅÄÖ][\wÅÄÖåäö&.\- ]{1,40}?\s(?:AB|Ab|ab)\b(?:\s\(publ\))?)/); if (co) f.lev = co[1].trim();
+    const end = dates.filter((d) => /löper|till|t\.o\.m|tom|slut|bindning|gäller|period|förfall|förnya/.test(d.line)).sort((a, b) => b.iso.localeCompare(a.iso))[0] || dates.filter((d) => d.iso > today0).sort((a, b) => b.iso.localeCompare(a.iso))[0];
+    if (end) f.slut = end.iso;
+    const up = low.match(/uppsägning\w*[^\d]{0,25}(\d{1,2})\s*mån/); if (up) f.upps = +up[1];
+    const mon = am.filter((a) => /mån|månad|\/mån|per månad/.test(a.line)); if (mon.length) f.kostnad = Math.max(...mon.map((a) => a.v));
+    if (/rörlig/.test(low)) f.pris = 'Rörligt'; else if (/fast pris|fastpris|fast elpris/.test(low)) f.pris = 'Fast';
+  }
+  if (type === 'kvitto') {
+    const b = pickAmount(am, /summa|att betala|totalt|belopp/); if (b) f.belopp = b;
+    const past = dates.filter((d) => d.iso <= today0).sort((x, y) => y.iso.localeCompare(x.iso)); if (past[0]) f.datum = past[0].iso;
+    const first = t.split(/\n/).map((l) => l.trim()).find((l) => /[a-zåäö]{3}/i.test(l) && l.length < 50); if (first) f.vad = first;
+  }
+  if (type === 'annat') { const first = t.split(/\n/).map((l) => l.trim()).find((l) => /[a-zåäö]{3}/i.test(l) && l.length < 60); if (first) f.namn = first; }
+  return { fields: f, found: Object.keys(f), notes: [] };
+}
+const READERS = {
+  local: { name: 'Regler på enheten', note: 'Texten läses direkt i den här enheten. Inget skickas iväg.', read: async (ctx) => localRead(ctx) },
+  /* AI-läsning via en egen liten server (se ai-server/worker.js). Appen skickar bara text, aldrig bilden,
+     och personnummer, kontonummer och koder tas bort först. Svarar servern inte används reglerna ovan. */
+  ai: { name: 'AI-läsning', note: 'Texten läses först i enheten. Personnummer, kontonummer och koder tas bort innan resten skickas till AI-tjänsten. Bilden skickas aldrig.', read: async (ctx) => {
+    const base = localRead(ctx);
+    try {
+      const fields = (SCANF[ctx.type] ? SCANF[ctx.type](ctx.item) : []).map(([k, l, t, , , o]) => ({ k, l, t, o: o ? o.map((x) => x[0]) : undefined }));
+      const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 25000);
+      const r = await fetch(SERVER() + '/ai', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Klarvy-Plus': S.plus.code }, signal: ctrl.signal,
+        body: JSON.stringify({ v: 1, type: ctx.type, cat: ctx.item ? ctx.item.cat : '', fields, today: todayIso(), text: redact(ctx.text).slice(0, 12000) }) });
+      clearTimeout(tm); if (!r.ok) throw new Error('status ' + r.status);
+      const j = await r.json(), ok = new Set(fields.map((x) => x.k)), f = Object.assign({}, base.fields);
+      Object.entries(j.fields || {}).forEach(([k, v]) => { if (ok.has(k) && v !== '' && v != null) f[k] = typeof v === 'string' ? redact(v) : v; });
+      const SP = ['gran', 'tall', 'lov', 'bland'], rows = Array.isArray(j.rows) ? j.rows.slice(0, 120).map((x) => ({ namn: redact(String(x.namn || '')).slice(0, 60), ha: num(x.ha) == null ? '' : String(num(x.ha)), age: num(x.age) == null ? '' : String(Math.round(num(x.age))), sp: SP.includes(x.sp) ? x.sp : 'bland' })).filter((x) => x.namn || x.ha || x.age) : null;
+      return { fields: f, found: Object.keys(f), rows, notes: (Array.isArray(j.notes) ? j.notes : []).slice(0, 4).map((x) => redact(String(x))) };
+    } catch (er) { return Object.assign({}, base, { notes: (base.notes || []).concat('AI-läsningen svarade inte, så appen läste själv.') }); }
+  } }
+};
+const isPlus = () => !!(S.plus && S.plus.code);
+const aiAvail = () => !!(isPlus() && S.ai && S.ai.on && SERVER() && !MIR);
+const READER_NOW = (sc) => (aiAvail() && !(sc && sc.noAi) ? READERS.ai : READERS.local);
+
 function buildChanges(sc, it, d) {
   const ch = [], f = it.f, money = (label, amount, what) => ch.push({ label, to: nf(amount) + ' kr', money: true, where: 'priv', apply: (x, keys, where) => { const row = [what, nf(amount) + ' kr']; if (where === 'priv') { x.priv.push(row); keys.push('p:' + (x.priv.length - 1)); } else { x.custom.push(row); keys.push('c:' + (x.custom.length - 1)); } } });
   const setF = (k, label, val, shown) => { if (val === '' || val == null) return; const def = CATS[it.cat].fields.find((x) => x[0] === k); ch.push({ label, to: shown || val, from: f[k] !== '' && f[k] != null && String(f[k]) !== String(val) ? fv(it, def) : '', tag: 'Översikt', apply: (x, keys) => { x.f[k] = val; keys.push('f:' + k); } }); };
@@ -612,15 +1010,27 @@ function buildChanges(sc, it, d) {
   ch.push({ label: 'Pappret', to: 'Sparas under dokument', tag: 'Dokument', apply: (x, keys) => { const doc = { id: uid(), name: docName, date: todayIso(), type: sc.type, thumb: sc.photo || '' }; x.docs.unshift(doc); keys.push('d:' + doc.id); } });
   return ch;
 }
-function shrink(file) {
-  return new Promise((res) => { const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { const s = Math.min(1, 360 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.6)); }; img.onerror = () => res(''); img.src = r.result; }; r.onerror = () => res(''); r.readAsDataURL(file); });
+function shrink(file, max = 360, q = 0.6) {
+  return new Promise((res) => { const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { const s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', q)); }; img.onerror = () => res(''); img.src = r.result; }; r.onerror = () => res(''); r.readAsDataURL(file); });
 }
 
+const NGROUPS = [['skog', 'Skog', 'Skog', ['Skog']], ['mask', 'Maskiner och fordon', 'Maskiner', ['Service', 'Besiktning']], ['avtal', 'Avtal', 'Avtal', ['Avtal']], ['hyrt', 'Hyrt', 'Hyrt', ['Hyra']], ['gora', 'Att göra och anteckningar', 'Att göra', ['Att göra', 'Anteckning']]];
+const ngOf = (n) => (NGROUPS.find((g) => g[3].includes(n.kind)) || NGROUPS[4])[0];
+const nWhen = (n) => { if (!n.date) return { t: 'Nu', hot: true }; const d = daysTo(n.date); if (d == null) return { t: '', hot: false }; if (d < 0) return { t: 'Försenad', hot: true }; if (d < 14) return { t: when(n.date), hot: d <= 7 }; if (d < 60) return { t: 'om ' + Math.round(d / 7) + ' veckor', hot: false }; return { t: 'om ' + Math.round(d / 30) + ' mån', hot: false }; };
+const notisRow = (n) => { const it = getItem(n.item), w = nWhen(n);
+  const act = n.act === 'return' ? `<button class="btn y" data-a="returnid" data-v="${it.id}">Lämna tillbaka</button>` : n.note ? `<button class="btn y" data-a="note2todo" data-v="${esc(n.id)}" data-i="${it.id}">Lägg i att göra</button>` : `<button class="btn y" data-a="open" data-v="${it.id}">Öppna ${esc(it.name)}</button>`;
+  return `<details class="nrow"${U.nopen === n.id ? ' open' : ''} data-n="${esc(n.id)}"><summary><span class="grow col" style="gap:2px;min-width:0"><span class="b ntitle">${esc(n.title)}</span><span class="small mut">${esc(it.name)}${n.save ? ' · <span class="nsave">Kan spara pengar</span>' : ''}</span></span><span class="nwhen${w.hot ? ' hot' : ''}">${esc(w.t)}</span><svg class="ncar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+  <div class="nmore"><p>${esc(n.body)}</p>${n.save ? `<div class="nsavebox">${I.bulb}<span><b>Möjlig besparing.</b> ${esc(n.save)}</span></div>` : ''}<div class="row g8 nwrap">${act}${n.date ? `<button class="btn o" data-a="ics" data-v="${esc(n.id)}">Lägg i kalendern</button>` : ''}<button class="btn o" data-a="dismiss" data-v="${esc(n.id)}">Klar</button></div></div></details>`; };
 function vNotis() {
-  const notis = allNotis();
-  return `<div class="narrow">${head('Behöver dig', 'home', notis.length ? notis.length + (notis.length === 1 ? ' sak' : ' saker') : 'Allt lugnt')}<div class="col g16 rise">
-    <p class="mut" style="--i:0">Appen läser datum, timmar, åldrar och dina anteckningar och säger till i tid.</p>
-    ${notis.length ? notis.map((n, i) => `<div style="--i:${i + 1}">${notisCard(n, false)}</div>`).join('') : `<div class="sf pad" style="text-align:center;padding:40px">Allt är lugnt just nu. Här dyker det upp när något närmar sig.</div>`}</div></div>`;
+  const notis = allNotis(), F = U.nf || 'alla';
+  const groups = NGROUPS.map((g) => [g, notis.filter((n) => ngOf(n) === g[0])]).filter(([, l]) => l.length);
+  const hot = notis.filter((n) => nWhen(n).hot).length;
+  const sum = notis.length ? `<p class="mut" style="--i:0">${hot ? `<b style="color:var(--ink)">${hot} ${hot === 1 ? 'sak' : 'saker'} inom en vecka.</b> ` : ''}Tryck på en rad för att läsa mer.</p>` : '';
+  const chips = groups.length > 1 ? `<div class="chips nchips" style="--i:1" role="group" aria-label="Visa kategori"><button class="chip${F === 'alla' ? ' on' : ''}" data-a="nf" data-v="alla" aria-pressed="${F === 'alla'}">Alla <span class="num" style="opacity:.6">${notis.length}</span></button>${groups.map(([g, l]) => `<button class="chip${F === g[0] ? ' on' : ''}" data-a="nf" data-v="${g[0]}" aria-pressed="${F === g[0]}">${g[2]} <span class="num" style="opacity:.6">${l.length}</span></button>`).join('')}</div>` : '';
+  const F2 = groups.some(([g]) => g[0] === F) ? F : 'alla';
+  const shown = groups.filter(([g]) => F2 === 'alla' || F2 === g[0]);
+  const body = notis.length ? shown.map(([g, l], k) => `<section class="col g8" style="--i:${k + 2}"><div class="row between" style="padding:0 4px"><h2 style="font-size:17px">${g[1]}</h2><span class="small mut">${l.length}</span></div><div class="sf ngroup">${l.map(notisRow).join('')}</div></section>`).join('') : `<div class="sf pad" style="text-align:center;padding:40px">Allt är lugnt just nu. Här dyker det upp när något närmar sig.</div>`;
+  return `<div class="narrow">${head('Behöver dig', 'home', notis.length ? notis.length + (notis.length === 1 ? ' sak' : ' saker') : 'Allt lugnt')}<div class="col g20 rise">${sum}${chips}${body}</div></div>`;
 }
 function vAvtal() {
   const live = S.items.filter((x) => !x.returned), notis = allNotis();
@@ -644,15 +1054,40 @@ function vSettings() {
     <div class="field" style="--i:0"><label for="st-name">Ditt förnamn</label><input id="st-name" data-bind="profile.name" value="${esc(p.name)}"></div>
     <div class="col g8" style="--i:1"><p class="small b">Typ av ägare</p><div class="chips">${[['big', 'Jag äger mycket'], ['private', 'Privatperson']].map(([v, t]) => `<button class="chip${p.level === v ? ' on' : ''}" data-a="level" data-v="${v}">${t}</button>`).join('')}</div></div>
     <div class="col g8" style="--i:2"><p class="small b">Kategorier att visa först</p><div class="chips">${CAT_KEYS.map((k) => `<button class="chip${p.cats.includes(k) ? ' on' : ''}" data-a="cat" data-v="${k}">${CATS[k].label}</button>`).join('')}</div></div>
-    <section class="sf pad col g8" style="--i:3"><h2>Lås för privata uppgifter</h2><p class="small mut">Fliken Privat kräver Face ID, Touch ID eller enhetens kod. Låset hindrar att någon som lånar telefonen ser priser. Det krypterar inte datan.</p>
+    <section class="sf pad col g8" style="--i:3"><h2>Kryptera all data</h2><p class="small mut">Allt i appen sparas krypterat och kräver en kod när den öppnas. Glömmer du koden går datan inte att få tillbaka, så spara en kopia först.</p>
+      ${CRYPT ? `<p class="small b">Krypteringen är på.</p><div class="row wrapr g8"><button class="btn o grow" data-a="locknow">Lås nu</button><button class="btn o grow" data-a="sheet" data-v="encoff">Stäng av</button></div>` : `<button class="btn d" data-a="sheet" data-v="encon">Slå på kryptering</button>`}</section>
+    <section class="sf pad col g12" style="--i:3"><h2>Färg</h2><p class="small mut">Ljusa naturtoner, eller en mörk huvudfärg med en varm färg för markeringar och notiser.</p>
+      <p class="small b">Ljusa</p><div class="swatches">${THEMES.filter((t) => !t.b).map(swatch).join('')}</div>
+      <p class="small b">Mörka med två färger</p><div class="swatches">${THEMES.filter((t) => t.b).map(swatch).join('')}</div></section>
+    <section class="sf pad col g8" style="--i:3"><h2>Påminnelser i telefonen</h2><p class="small mut">Lägg in alla kommande datum i telefonens kalender. Kalendern påminner dagen innan, även när Klarvy är stängd. Gör om det när du lagt till nya saker.</p><button class="btn d" data-a="ics" data-v="all">Lägg alla datum i kalendern</button></section>
+    ${MIR ? '' : `<section class="sf pad col g12" style="--i:3"><h2>Visa på datorn</h2><p class="small mut">Klarvy bor i telefonen. Datorn kan visa samma sak med en krypterad kopia som bara den datorn kan låsa upp. Skanna och ändra gör du alltid här.</p>
+      ${(S.links || []).length ? `<div class="list">${S.links.map((l) => `<div class="li"><span class="badge">${I.lock}</span><span class="grow"><span class="b" style="display:block">${esc(l.name)}</span><span class="small mut">Kopplad ${fmtD(l.added, 'always')}${l.err ? ' · ' + esc(l.err) : l.ok ? ' · uppdaterad ' + clock(l.ok) : ''}</span></span><button class="small b" style="min-height:40px;text-decoration:underline" data-a="unlink" data-v="${esc(l.id)}">Koppla bort</button></div>`).join('')}</div>` : ''}
+      <button class="btn d" data-a="qrscan">Skanna kod på datorn</button><p class="small mut">Öppna Klarvy på datorn och välj Visa min telefon här, så visas en kod.</p></section>`}
+    <section class="pluscard" style="--i:3">
+      <div class="row between" style="align-items:flex-start"><div class="col g6"><span class="plustag">Klarvy Plus</span><h2 class="plush">Låt appen göra jobbet.</h2></div><div class="plusprice"><b>29 kr</b><span>i månaden</span></div></div>
+      <ul class="plusben">
+        <li><span class="pb">${I.ok}</span><span><b>Hela skogsbruksplanen på några minuter.</b> Fota sidorna, så skapas alla avdelningar. I stället för en kväll vid köksbordet.</span></li>
+        <li><span class="pb">${I.ok}</span><span><b>Röriga och handskrivna papper.</b> AI förstår det reglerna missar, även skrynkliga kvitton.</span></li>
+        <li><span class="pb">${I.ok}</span><span><b>Avtal läses ut åt dig.</b> Slutdatum, uppsägningstid och vad du bör lägga märke till.</span></li>
+      </ul>
+      ${MIR ? '' : isPlus() ? `<div class="row between plusstate"><span class="b">${S.ai && S.ai.on ? 'Plus är aktivt' : 'Plus är pausat'}</span><button class="btn o" style="min-height:44px" data-a="aitoggle">${S.ai && S.ai.on ? 'Pausa AI' : 'Slå på AI'}</button></div>${SERVER() ? '' : '<p class="small">AI-hjälpen startar när Klarvy-servern är uppe.</p>'}` : `<button class="btn plusbtn full" data-a="sheet" data-v="plus">Skaffa Plus</button>`}
+    </section>
+    <section class="sf pad col g12" style="--i:3"><h2>Gratis eller Plus</h2>
+      <div class="cmp" role="table" aria-label="Jämförelse mellan gratis och Plus">
+        <div class="cmprow cmphead" role="row"><span role="columnheader"></span><span role="columnheader">Gratis</span><span role="columnheader">Plus</span></div>
+        ${[['Allt sparas i telefonen, krypterat', 1, 1], ['Samma vy på datorn', 1, 1], ['Påminnelser i kalendern', 1, 1], ['Läser tryckta kvitton i telefonen', 1, 1], ['Röriga och handskrivna papper', 0, 1], ['Hela skogsbruksplanen automatiskt', 0, 1], ['Avtal läses ut med tips', 0, 1]].map(([t, f, pl]) => `<div class="cmprow" role="row"><span role="cell">${t}</span><span role="cell" class="${f ? 'yes' : 'no'}" aria-label="${f ? 'Ingår' : 'Ingår inte'}">${f ? I.ok : '–'}</span><span role="cell" class="yes plus" aria-label="Ingår">${I.ok}</span></div>`).join('')}
+      </div>
+      <div class="col g8"><p class="small b">Du bestämmer, oavsett val</p><ul class="planlist"><li><b>Bilden lämnar aldrig telefonen.</b> Med Plus skickas bara text.</li><li><b>Personnummer, kontonummer och koder tas bort</b> innan något skickas.</li><li><b>Du väljer för varje papper.</b> Bocka ur AI-hjälpen så läses det bara i telefonen.</li><li><b>Texten används inte för att träna AI</b> och raderas hos AI-tjänsten inom 30 dagar.</li><li><b>Gratis är gratis för alltid.</b> Inget konto, ingen reklam.</li></ul></div>
+      ${MIR ? '' : `<button class="small mut" style="min-height:40px;text-decoration:underline;align-self:flex-start" data-a="sheet" data-v="aiurl">${S.server ? 'Ändra serveradress' : 'Lägg in serveradress'}</button>`}</section>
+    <section class="sf pad col g8" style="--i:3"><h2>Lås för kostnader</h2><p class="small mut">Fliken Kostnader kräver Face ID, Touch ID eller enhetens kod. Det hindrar att någon som lånar telefonen ser vad saker kostar. Det krypterar inte datan.</p>
       ${S.lock ? `<p class="small b">Låset är på.</p><button class="btn o" data-a="lockoff">Stäng av låset</button>` : `<button class="btn d" data-a="lockon">Slå på låset</button>`}</section>
     <section class="sf pad col g8" style="--i:4"><h2>Din data</h2><p class="small mut">Allt sparas bara i den här webbläsaren${storeOk ? '' : ' (just nu går det inte att spara)'}. Gör en säkerhetskopia ibland, och flytta till en ny enhet med samma fil.</p>
       <div class="row wrapr g8"><button class="btn o grow" data-a="export">Spara kopia</button><button class="btn o grow" data-a="copyjson">Kopiera som text</button></div>
       <label class="btn o" for="imp" style="cursor:pointer">Läs in kopia</label><input id="imp" type="file" accept="application/json,.json" hidden data-import>
       <button class="small mut" style="min-height:40px;text-decoration:underline" data-a="sheet" data-v="paste">Klistra in kopia som text</button></section>
-    <section class="sf pad col g8" style="--i:5"><h2>Lägg Ägo på hemskärmen</h2><p class="small mut">iPhone: Dela och sedan Lägg till på hemskärmen. Android: menyn och sedan Installera app. Dator: installationsikonen i adressfältet i Chrome eller Edge. Då öppnas den som en vanlig app, även utan nät.</p></section>
+    <section class="sf pad col g8" style="--i:5"><h2>Lägg Klarvy på hemskärmen</h2><p class="small mut">iPhone: Dela och sedan Lägg till på hemskärmen. Android: menyn och sedan Installera app. Dator: installationsikonen i adressfältet i Chrome eller Edge. Då öppnas den som en vanlig app, även utan nät.</p></section>
     <section class="col g8" style="--i:6">${DEMO ? `<button class="btn y" data-a="demo">Återställ demon</button>` : `${S.demo ? `<button class="btn y" data-a="sheet" data-v="wipe">Rensa exempeldata och börja på riktigt</button>` : `<button class="btn o" data-a="demoask">Visa exempeldata</button>`}<button class="small mut" style="min-height:44px;text-decoration:underline" data-a="sheet" data-v="wipe">Radera allt</button>`}</section>
-    <p class="small mut" style="text-align:center">Ägo${DEMO ? ' demo' : ''} · version 2.0</p></div></div>`;
+    <p class="small mut" style="text-align:center">Klarvy${DEMO ? ' demo' : ''} · version 3.0</p></div></div>`;
 }
 
 /* ================= ark ================= */
@@ -661,14 +1096,23 @@ function vSheet() {
   const wrap = (title, inner, submit = 'Spara', del = '') => `<div class="sheetbg" data-a="sheetbg"><form class="sheet col g16" data-form="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}" novalidate><div class="row between"><h2 style="font-size:20px">${esc(title)}</h2><button type="button" class="ib" data-a="sheetclose" aria-label="Stäng">${I.x}</button></div>${inner}<button class="btn y full" type="submit">${submit}</button>${del}</form></div>`;
   const delBtn = (label = 'Ta bort') => `<button type="button" class="small mut" style="min-height:44px;text-decoration:underline" data-a="sheetdel">${label}</button>`;
   if (t === 'field') { const d = CATS[it.cat].fields.find((x) => x[0] === sh.key); return wrap(d[1], fieldInput(d, it.f[d[0]], 'e-')); }
-  if (['custom', 'priv', 'editcustom', 'editpriv'].includes(t)) { const isP = t.includes('priv'), arr = isP ? it.priv : it.custom, r = sh.i != null ? arr[sh.i] : ['', '']; return wrap(sh.i != null ? 'Ändra' : isP ? 'Pris eller privat uppgift' : 'Ny uppgift', `<div class="field"><label for="e-k">Vad gäller det?</label><input id="e-k" name="k" value="${esc(r[0])}" placeholder="${isP ? 't.ex. Köpeskilling' : 't.ex. Brunnsdjup'}" required><span class="err">Skriv vad det gäller.</span></div><div class="field"><label for="e-v">Uppgift</label><input id="e-v" name="v" value="${esc(r[1])}" placeholder="${isP ? 't.ex. 2 400 000 kr' : 't.ex. 62 m'}"></div>`, 'Spara', sh.i != null ? delBtn() : ''); }
+  if (t === 'plus') return wrap('Klarvy Plus', `<p class="mut">Plus kostar 29 kr i månaden och kan sägas upp när som helst. Betalning i appen öppnar snart.</p><div class="privacy">${I.lock}<span><b>Samma skydd som gratis.</b> Bilden lämnar aldrig telefonen, och du kan välja bort AI för varje papper.</span></div><div class="field"><label for="p-code">Har du fått en Plus-kod?</label><input id="p-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="T.ex. SKOG-4821…" required><span class="err">Skriv koden.</span></div>`, 'Aktivera Plus');
+  if (t === 'pairok') return wrap('Koppla datorn?', `<p class="mut">Datorn visar då allt i Klarvy. Den kan inte ändra något och inte skanna, det gör du alltid här i telefonen.</p><div class="privacy">${I.lock}<span><b>Krypterat hela vägen.</b> Servern ser bara krypterad data. Nyckeln finns bara i telefonen och den datorn.</span></div>${sh.server !== (DEFAULT_SERVER || '').replace(/\/$/, '') ? `<p class="small mut">Server: ${esc(sh.server.replace(/^https?:\/\//, ''))}</p>` : ''}<p class="small mut">Du kan koppla bort datorn när som helst under Inställningar.</p>`, 'Koppla datorn');
+  if (t === 'mirror') return wrap('Om kopplingen', `<p class="mut">Klarvy bor i telefonen. Den här datorn visar en krypterad kopia som uppdateras av sig själv när något ändras i telefonen.</p><div class="privacy">${I.lock}<span><b>Skanna och ändra gör du i telefonen.</b> Bilderna lämnar aldrig telefonen. Datorn kan bara visa.</span></div><p class="small mut">${MIR && MIR.at ? 'Senast uppdaterad ' + fmtD(isoOf(new Date(MIR.at)), 'always') + ' kl. ' + clock(MIR.at) + '.' : ''}</p>`, 'Koppla bort den här datorn');
+  if (t === 'phoneonly') return wrap('Skanna med telefonen', `<p class="mut">Skanning görs alltid i telefonen, så att bilderna aldrig lämnar den. Det du skannar syns här på datorn några sekunder efteråt.</p>`, 'Okej');
+  if (t === 'quickadd') { const k = sh.cat; return wrap('Ny: ' + CATS[k].label.toLowerCase(), `${privacyNote()}<div class="field"><label for="q-name">Vad kallar du den?</label><input id="q-name" name="name" required placeholder="${namePh(k)}" value="${esc(sh.name || '')}" autocomplete="off"><span class="err">Ge den ett namn.</span></div><div class="col g6"><p class="small b">Ta fram</p><ul class="obpapers">${GUIDE[k].papers.map((x) => `<li>${x}</li>`).join('')}</ul></div>`, 'Fota pappret'); }
+  if (t === 'avdpaste') return wrap('Klistra in avdelningar', `<p class="small mut">Kopiera tabellen med avdelningar ur skogsbruksplanen och klistra in den här. Har du planen som Excel går det snabbast. En rad per avdelning med nummer, areal, ålder och gärna trädslag. Fråga din skogsinspektor om planen finns som fil.</p><div class="field"><label for="e-paste">Tabell från planen</label><textarea id="e-paste" name="txt" rows="8" placeholder="Avd  Areal  Ålder  Trädslag\n1  24,5  58  Gran\n2  31  41  Tall …" required></textarea><span class="err">Klistra in minst en rad.</span></div>`, 'Lägg till avdelningar');
+  if (t === 'aiurl') return wrap('Klarvy-serverns adress', `<p class="small mut">Adressen till Klarvy-servern, som speglar telefonen till datorn och sköter AI-hjälpen. Den får du när servern är uppsatt. Lämna tomt för att ta bort.</p><div class="field"><label for="e-url">Adress</label><input id="e-url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="${esc(S.server || '')}" placeholder="https://klarvy.exempel.workers.dev…"></div>`);
+  if (['custom', 'priv', 'editcustom', 'editpriv'].includes(t)) { const isP = t.includes('priv'), arr = isP ? it.priv : it.custom, r = sh.i != null ? arr[sh.i] : ['', '']; return wrap(sh.i != null ? 'Ändra' : isP ? 'Kostnad' : 'Ny uppgift', `<div class="field"><label for="e-k">Vad gäller det?</label><input id="e-k" name="k" value="${esc(r[0])}" placeholder="${isP ? 't.ex. Service 12 000 h' : 't.ex. Brunnsdjup'}" required><span class="err">Skriv vad det gäller.</span></div><div class="field"><label for="e-v">Uppgift</label><input id="e-v" name="v" value="${esc(r[1])}" placeholder="${isP ? 't.ex. 18 450 kr' : 't.ex. 62 m'}"></div>`, 'Spara', sh.i != null ? delBtn() : ''); }
   if (t === 'contract') { const c = sh.id ? it.contracts.find((x) => x.id === sh.id) : {}; const defs = SCANF.avtal().map((d) => (c[d[0]] != null ? Object.assign([], d, { 4: c[d[0]] }) : d)); return wrap(sh.id ? 'Ändra avtal' : 'Nytt avtal', `<div class="grid2 col g16">${defs.map(scanField).join('')}</div>`, 'Spara', sh.id ? delBtn('Ta bort avtalet') : ''); }
   if (t === 'avd') { const a = sh.id ? it.avd.find((x) => x.id === sh.id) : { namn: '', ha: '', age: '', sp: 'gran', last: '' }; return wrap(sh.id ? 'Ändra avdelning' : 'Ny avdelning', `<div class="field"><label for="e-n">Namn</label><input id="e-n" name="namn" value="${esc(a.namn)}" required><span class="err">Ge avdelningen ett namn.</span></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${fieldInput(['ha', 'Areal', 'num', 'ha'], a.ha, 'e-')}${fieldInput(['age', 'Ålder', 'num', 'år'], a.age, 'e-')}</div>${scanField(['sp', 'Trädslag', 'select', '', a.sp, Object.entries(SPECIES)])}${fieldInput(['last', 'Senaste åtgärd', 'text'], a.last, 'e-')}`, 'Spara', sh.id ? delBtn('Ta bort avdelningen') : ''); }
   if (t === 'todo') return wrap('Att göra', `<div class="field"><label for="e-t">Vad ska göras?</label><input id="e-t" name="text" required><span class="err">Skriv vad som ska göras.</span></div>${fieldInput(['date', 'När?', 'date'], '', 'e-')}`);
   if (t === 'contact') { const p = sh.i != null ? it.contacts[sh.i] : { name: '', role: '', phone: '' }; return wrap(sh.i != null ? 'Ändra kontakt' : 'Ny kontakt', `<div class="field"><label for="e-cn">Namn</label><input id="e-cn" name="name" value="${esc(p.name)}" required><span class="err">Skriv ett namn.</span></div><div class="field"><label for="e-cr">Roll</label><input id="e-cr" name="role" value="${esc(p.role)}"></div><div class="chips">${CATS[it.cat].roles.map((r) => `<button type="button" class="chip" style="min-height:36px;font-size:13px" data-a="role" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div><div class="field"><label for="e-cp">Telefon</label><input id="e-cp" name="phone" type="tel" value="${esc(p.phone)}"></div>`, 'Spara', sh.i != null ? delBtn() : ''); }
   if (t === 'delete') return wrap('Ta bort ' + it.name + '?', `<p class="mut">Allt om den försvinner, även dokument och anteckningar.</p>`, 'Ja, ta bort');
-  if (t === 'wipe') return wrap(S.demo ? 'Börja på riktigt?' : 'Radera allt?', `<p class="mut">${S.demo ? 'Exempeldatan tas bort och du börjar med en tom app.' : 'Allt du lagt in raderas från den här enheten. Spara en kopia först om du vill ha kvar något.'}</p>`, S.demo ? 'Ja, börja om' : 'Ja, radera allt');
+  if (t === 'wipe') return wrap(S.demo ? 'Börja på riktigt?' : 'Radera allt?', `<p class="mut">${S.demo ? 'Exemplen tas bort och du kommer till introduktionen, där du lägger in dina egna saker. Inget av exemplen följer med.' : 'Allt du lagt in raderas från den här enheten. Spara en kopia först om du vill ha kvar något.'}</p>`, S.demo ? 'Ta bort exemplen' : 'Ja, radera allt');
   if (t === 'demo') return wrap('Visa exempeldata?', `<p class="mut">Det du lagt in ersätts av exempel. Spara en kopia först om du vill ha kvar något.</p>`, 'Visa exempel');
+  if (t === 'encon') return wrap('Slå på kryptering', `<p class="small mut">Välj en kod på minst 6 tecken. Den behövs varje gång appen öppnas och kan inte återställas.</p><div class="field"><label for="e-c1">Kod</label><input id="e-c1" name="c1" type="password" autocomplete="new-password" required><span class="err">Minst 6 tecken.</span></div><div class="field"><label for="e-c2">Samma kod igen</label><input id="e-c2" name="c2" type="password" autocomplete="new-password" required><span class="err">Koderna är inte lika.</span></div>`, 'Kryptera');
+  if (t === 'encoff') return wrap('Stäng av krypteringen?', `<p class="mut">Datan sparas då okrypterad i webbläsaren igen.</p>`, 'Stäng av');
   if (t === 'paste') return wrap('Klistra in kopia', `<div class="field"><label for="e-json">Texten från Kopiera som text</label><textarea id="e-json" name="json" rows="8" required></textarea></div>`, 'Läs in');
   return '';
 }
@@ -680,7 +1124,7 @@ const rnd = (n) => crypto.getRandomValues(new Uint8Array(n));
 async function lockOn() {
   try {
     if (!window.PublicKeyCredential || !(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())) throw 0;
-    const cred = await navigator.credentials.create({ publicKey: { challenge: rnd(32), rp: { name: 'Ägo' }, user: { id: rnd(16), name: 'ago', displayName: 'Ägo' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' }, timeout: 60000 } });
+    const cred = await navigator.credentials.create({ publicKey: { challenge: rnd(32), rp: { name: 'Klarvy' }, user: { id: rnd(16), name: 'klarvy', displayName: 'Klarvy' }, pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' }, timeout: 60000 } });
     S.lock = { id: b64(cred.rawId) }; save(); U.unlocked = true; toast('Låset är på'); render();
   } catch (e) { toast('Låset fungerar inte här. Prova i Safari eller Chrome på telefonen.'); }
 }
@@ -693,26 +1137,58 @@ async function unlock() {
 function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
 const go = (screen) => { U.screen = screen; U.sheet = null; if (screen === 'home') U.fresh = null; render(); };
 let timer = null;
-function startReading() { U.scan.step = 'reading'; render(); clearTimeout(timer); timer = setTimeout(() => { if (U.screen === 'scan' && U.scan) { U.scan.step = 'form'; render(); } }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 1300); }
+async function startReading() {
+  const sc = U.scan; if (!sc) return;
+  const toForm = async () => { if (U.scan !== sc) return; sc.extract = sc.text ? await READER_NOW(sc).read({ text: sc.text, type: sc.type, item: getItem(sc.item) }) : null; if (sc.extract && sc.extract.rows && sc.extract.rows.length) sc.rows = sc.extract.rows; sc.step = 'form'; render(); };
+  if (sc.ocr && sc.ocr.state === 'running') { sc.step = 'reading'; render(); try { await sc.ocrPromise; } catch (e) {} return toForm(); }
+  return toForm();
+}
+function startOcr(sc) {
+  sc.ocr = { state: 'running', progress: 0 };
+  sc.ocrPromise = ocrImage(sc.full, (p) => { sc.ocr.progress = p; if (U.scan === sc && (sc.step === 'reading' || sc.step === 'type')) { const el = document.querySelector('.bar span'); if (sc.step === 'reading' && el) { el.style.width = Math.round(p * 100) + '%'; const t = document.querySelector('.scanbox + .col p.b'); if (t) t.textContent = 'Läser texten … ' + Math.round(p * 100) + ' %'; } } })
+    .then((text) => { sc.text = text; sc.ocr.state = 'done'; sc.guess = guessType(text, getItem(sc.item)); if (U.scan === sc && sc.step === 'type') render(); })
+    .catch(() => { sc.ocr.state = 'fail'; if (U.scan === sc && sc.step === 'type') render(); });
+}
 function openScan(itemId, type) { U.scan = { step: itemId ? 'type' : 'item', item: itemId || null, type: type || null, photo: '', rows: [{ namn: '', ha: '', age: '', sp: 'gran' }, { namn: '', ha: '', age: '', sp: 'tall' }, { namn: '', ha: '', age: '', sp: 'gran' }] }; U.screen = 'scan'; render(); }
 function note2todo(itemId, noteId) { const it = getItem(itemId), n = it && noteDates(it.notes).find((x) => x.id === noteId); if (!n) return; it.todos.push({ id: uid(), text: n.text.replace(/\.$/, ''), date: n.date, done: false, fromNote: n.id }); save(); toast('Lagt i att göra'); }
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-a]'); if (!el) return;
   const a = el.dataset.a, v = el.dataset.v, it = U.item ? getItem(U.item) : null;
+  if (MIR) {
+    const free = ['go', 'open', 'tab', 'filter', 'nf', 'hl', 'togglealerts', 'ics', 'sheetclose', 'sheetbg', 'unmirror', 'pairnew', 'theme'];
+    if (a === 'sheet' && v === 'mirror') { /* ok */ }
+    else if (/^scan|^obscan$|^quickadd$|^quickscan$/.test(a)) { U.sheet = { type: 'phoneonly' }; render(); return; }
+    else if (!free.includes(a)) { toast('Det gör du i telefonen. Datorn visar samma sak.'); return; }
+  }
   if (a === 'sheetbg' && e.target !== el) return;
   switch (a) {
     case 'go': go(v); break;
     case 'ob': U.ob = Number(v); render(); break;
     case 'level': S.profile.level = v; if (!S.onboarded) S.profile.cats = v === 'private' ? ['bygg', 'fordon', 'hyrt'] : ['skog', 'maskin', 'bygg', 'hyrt']; save(); render(); break;
     case 'cat': { const c = S.profile.cats; S.profile.cats = c.includes(v) ? c.filter((x) => x !== v) : c.concat(v); save(); render(); break; }
-    case 'finish': S.onboarded = true; save(); go('home'); break;
+    case 'finish': S.onboarded = true; U.fromOb = false; save(); go('home'); break;
     case 'demo': loadDemo(); U.filter = 'alla'; U.fresh = null; if (DEMO) toast('Demon är återställd'); go('home'); break;
     case 'demoask': U.sheet = { type: 'demo' }; render(); break;
     case 'filter': U.filter = v; render(); break;
-    case 'open': U.item = v; U.tab = 'over'; U.hl = null; go('detail'); break;
+    case 'nf': U.nf = v; render(); break;
+    case 'pairstart': case 'pairnew': { MIR = { server: SERVER(), id: b64u(crypto.getRandomValues(new Uint8Array(18))), key: b64u(crypto.getRandomValues(new Uint8Array(32))), paired: false }; saveMir(); U.sheet = null; U.screen = 'pair'; render(); pollMirror(); break; }
+    case 'unmirror': clearTimeout(pollT); MIR = null; saveMir(); location.reload(); break;
+    case 'qrscan': U.sheet = null; go('qrscan'); break;
+    case 'qrcancel': stopQr(); go('settings'); break;
+    case 'unlink': { const l = (S.links || []).find((x) => x.id === v); if (!l) break; fetch(l.server + '/box/' + l.id, { method: 'DELETE' }).catch(() => {}); S.links = S.links.filter((x) => x.id !== v); save(); toast('Datorn är bortkopplad. Den visar inget längre.'); render(); break; }
+    case 'theme': S.theme = v; save(); render(); break;
+    case 'guide': U.fromOb = true; U.ob = 2; go('start'); break;
+    case 'obscan': U.fromOb = true; U.sheet = { type: 'quickadd', cat: v }; render(); break;
+    case 'quickadd': U.sheet = { type: 'quickadd', cat: v }; render(); break;
+    case 'obnew': U.fromOb = true; U.newCat = v; U.newName = ''; go('newitem'); break;
+    case 'quickscan': { const nm = ($('#n-name') || {}).value || ''; U.sheet = { type: 'quickadd', cat: v, name: nm.trim() }; render(); break; }
+    case 'ics': { const all = datedNotis().concat(allNotis().filter((n) => n.date)); const list = v === 'all' ? datedNotis() : all.filter((n) => n.id === v).slice(0, 1); if (!list.length) { toast('Det finns inga kommande datum att lägga in.'); break; } downloadFile(v === 'all' ? 'klarvy-alla-datum.ics' : 'klarvy-paminnelse.ics', icsOf(list), 'text/calendar'); break; }
+    case 'aitoggle': S.ai.on = !S.ai.on; save(); render(); toast(S.ai.on ? 'AI-läsning är på' : 'AI-läsning är av'); break;
+    case 'open': U.item = v; U.tab = 'over'; U.hl = null; U.showAlerts = false; go('detail'); break;
     case 'tab': U.tab = v; render(); break;
+    case 'togglealerts': U.showAlerts = !U.showAlerts; render(); break;
     case 'hl': U.hl = U.hl === v ? null : v; render(); break;
-    case 'newcat': U.newCat = v; go('newitem'); break;
+    case 'newcat': U.newCat = v; U.newName = ''; U.fromOb = false; go('newitem'); break;
     case 'editfield': U.sheet = { type: 'field', key: v }; render(); break;
     case 'editcustom': U.sheet = { type: 'editcustom', i: Number(v) }; render(); break;
     case 'editpriv': U.sheet = { type: 'editpriv', i: Number(v) }; render(); break;
@@ -731,16 +1207,17 @@ document.addEventListener('click', (e) => {
     case 'unlock': unlock(); break;
     case 'lockon': lockOn(); break;
     case 'lockoff': S.lock = null; save(); render(); break;
+    case 'locknow': clearTimeout(sealT); sealNow().then(() => location.reload()); break;
     case 'scanstart': openScan(null); break;
     case 'scanfor': if (it.cat === 'skog' && v === 'plan') { openScan(it.id, 'plan'); U.scan.type = 'plan'; startReading(); } else openScan(it.id); break;
     case 'scanitem': U.scan.item = v; U.scan.step = 'type'; render(); break;
     case 'scantype': U.scan.type = v; startReading(); break;
-    case 'scanclose': clearTimeout(timer); U.scan = null; go(U.item && getItem(U.item) ? 'detail' : 'home'); break;
+    case 'scanclose': clearTimeout(timer); U.scan = null; if (U.fromOb) { U.ob = 2; go('start'); break; } go(U.item && getItem(U.item) ? 'detail' : 'home'); break;
     case 'planrow': readPlanRows(); U.scan.rows.push({ namn: '', ha: '', age: '', sp: 'gran' }); render(); break;
     case 'flip': { const ch = U.scan.changes[Number(v)]; ch.where = ch.where === 'priv' ? 'over' : 'priv'; render(); break; }
     case 'scansave': { const sc = U.scan, x = getItem(sc.item), before = insights(x).length, keys = []; sc.changes.forEach((ch) => ch.apply(x, keys, ch.where)); save(); sc.newIns = Math.max(0, insights(x).length - before); sc.keys = keys; sc.step = 'done'; render(); break; }
-    case 'scanview': { const sc = U.scan; U.item = sc.item; U.fresh = { item: sc.item, keys: sc.keys, label: 'Uppdaterat från ' + DOCS[sc.type].toLowerCase() }; U.tab = sc.type === 'plan' ? 'two' : 'over'; U.scan = null; U.screen = 'detail'; render(); break; }
-    case 'export': { if (window.top !== window.self) { toast('Här går det inte att spara filer. Använd Kopiera som text.'); break; } try { const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = 'ago-kopia-' + todayIso() + '.json'; document.body.appendChild(l); l.click(); l.remove(); toast('Kopian sparas'); } catch (er) { toast('Det gick inte här. Använd Kopiera som text.'); } break; }
+    case 'scanview': { const sc = U.scan; if (U.fromOb) { const x = getItem(sc.item); U.scan = null; U.ob = 2; U.screen = 'start'; toast((x ? x.name : 'Det') + ' är tillagd'); render(); break; } U.item = sc.item; U.fresh = { item: sc.item, keys: sc.keys, label: 'Uppdaterat från ' + DOCS[sc.type].toLowerCase() }; U.tab = sc.type === 'plan' ? 'two' : 'over'; U.scan = null; U.screen = 'detail'; render(); break; }
+    case 'export': { if (window.top !== window.self) { toast('Här går det inte att spara filer. Använd Kopiera som text.'); break; } try { const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' }), l = document.createElement('a'); l.href = URL.createObjectURL(blob); l.download = 'klarvy-kopia-' + todayIso() + '.json'; document.body.appendChild(l); l.click(); l.remove(); toast('Kopian sparas'); } catch (er) { toast('Det gick inte här. Använd Kopiera som text.'); } break; }
     case 'copyjson': navigator.clipboard.writeText(JSON.stringify(S)).then(() => toast('Kopierat. Spara texten någonstans säkert.'), () => toast('Kunde inte kopiera')); break;
   }
 });
@@ -767,14 +1244,25 @@ function validate(form) {
 }
 document.addEventListener('submit', (e) => {
   e.preventDefault();
-  const form = e.target; if (!validate(form)) return;
+  const form = e.target;
+  if (MIR) { if (U.sheet && U.sheet.type === 'phoneonly') { U.sheet = null; render(); return; } if (U.sheet && U.sheet.type === 'mirror') { clearTimeout(pollT); MIR = null; saveMir(); location.reload(); } return; }
+  if (!validate(form)) return;
   const data = Object.fromEntries(new FormData(form).entries()), kind = form.dataset.form, it = U.item ? getItem(U.item) : null;
+  if (!['unlockapp', 'avdpaste'].includes(kind) && !(kind === 'sheet' && ['encon', 'encoff', 'paste', 'aiurl', 'pairok', 'plus'].includes(U.sheet && U.sheet.type))) { const hits = findSens(Object.values(data).join('\n')); if (hits.length) { toast(sensMsg(hits)); return; } }
   if (kind === 'newitem') {
-    const area = U.newCat === 'hyrt' ? 'Hyrt' : (data.area === '__new' || !data.area ? (data.area2 || '').trim() || 'Övrigt' : data.area);
+    const area = U.newCat === 'hyrt' ? 'Hyrt' : ['maskin', 'fordon'].includes(U.newCat) ? MACH_AREA : (data.area === '__new' || !data.area ? (data.area2 || '').trim() || 'Övrigt' : data.area);
     const x = newItem(U.newCat, data.name.trim(), area);
     CATS[U.newCat].fields.forEach(([k, , type]) => { if (data[k] !== '' && data[k] != null) x.f[k] = type === 'num' ? num(data[k]) : data[k]; });
     if (U.newCat === 'hyrt' && !x.f.senast) x.f.senast = todayIso();
+    if (U.fromOb) { logTo(x, 'Tillagd'); S.items.push(x); save(); U.ob = 2; U.screen = 'start'; toast(x.name + ' är tillagd'); render(); return; }
     logTo(x, 'Tillagd'); S.items.push(x); save(); U.item = x.id; U.tab = 'over'; U.screen = 'detail'; U.fresh = { item: x.id, keys: Object.keys(x.f).map((k) => 'f:' + k), label: 'Nyss tillagd' }; toast(x.name + ' är tillagd'); render(); return;
+  }
+  if (kind === 'unlockapp') {
+    const fld = $('#u-code').closest('.field');
+    deriveKey(data.code, fromB64(SEALED.salt)).then((key) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(SEALED.iv) }, key, fromB64(SEALED.ct)).then((pt) => {
+      S = Object.assign(blank(), JSON.parse(td.decode(pt))); CRYPT = { key, salt: fromB64(SEALED.salt) }; SEALED = null; migrate(); U.screen = S.onboarded ? 'home' : 'start'; render();
+    })).catch(() => { fld.classList.add('bad'); $('#u-code').select(); });
+    return;
   }
   if (kind === 'scanform') { if (U.scan.type === 'plan') readPlanRows(); U.scan.changes = buildChanges(U.scan, getItem(U.scan.item), data); U.scan.step = 'sum'; render(); return; }
   if (kind === 'sheet') {
@@ -787,30 +1275,42 @@ document.addEventListener('submit', (e) => {
     if (t === 'todo') it.todos.push({ id: uid(), text: data.text, date: data.date, done: false });
     if (t === 'contact') { const p = { name: data.name, role: data.role, phone: data.phone }; if (sh.i != null) it.contacts[sh.i] = p; else it.contacts.push(p); }
     if (t === 'delete') { S.items = S.items.filter((x) => x.id !== it.id); U.sheet = null; save(); toast('Borttagen'); go('home'); return; }
-    if (t === 'wipe') { S = blank(); S.onboarded = true; U.sheet = null; U.filter = 'alla'; save(); go('home'); return; }
+    if (t === 'wipe') { const wasDemo = S.demo; S = blank(); S.onboarded = !wasDemo; U.sheet = null; U.filter = 'alla'; U.fromOb = false; save(); if (wasDemo) { U.ob = 1; go('start'); } else go('home'); return; }
     if (t === 'demo') { loadDemo(); U.sheet = null; U.filter = 'alla'; go('home'); return; }
+    if (t === 'plus') { const c = String(data.code || '').trim().toUpperCase(); if (c.length < 4) return; S.plus = { code: c, since: todayIso() }; S.ai.on = true; U.sheet = null; save(); toast('Plus är aktiverat. Välkommen!'); render(); return; }
+    if (t === 'pairok') { S.links = (S.links || []).concat({ id: sh.id, key: sh.key, server: sh.server, name: 'Dator', added: todayIso() }); U.sheet = null; save(); pushNow(); toast('Datorn är kopplad. Den visar Klarvy om några sekunder.'); render(); return; }
+    if (t === 'phoneonly') { U.sheet = null; render(); return; }
+    if (t === 'quickadd') { const x = newItem(sh.cat, data.name.trim(), DEF_AREA[sh.cat]); if (sh.cat === 'hyrt') x.f.senast = todayIso(); logTo(x, 'Tillagd'); S.items.push(x); U.sheet = null; save(); openScan(x.id); return; }
+    if (t === 'avdpaste') { const rows = parseAvd(data.txt); if (!rows.length) { toast('Hittade inga avdelningar. En rad per avdelning med nummer, areal och ålder.'); return; } it.avd.push(...rows); U.sheet = null; save(); toast(rows.length + (rows.length === 1 ? ' avdelning tillagd' : ' avdelningar tillagda') + '. Kolla att trädslagen stämmer.'); render(); return; }
+    if (t === 'aiurl') { const u = (data.url || '').trim().replace(/\/$/, ''); if (u && !okServer(u)) { toast('Adressen måste börja med https://'); return; } S.server = u; U.sheet = null; save(); render(); return; }
     if (t === 'paste') { if (!importText(data.json)) return; U.sheet = null; go('home'); return; }
+    if (t === 'encon') { const f1 = $('#e-c1').closest('.field'), f2 = $('#e-c2').closest('.field'); if ((data.c1 || '').length < 6) { f1.classList.add('bad'); return; } if (data.c1 !== data.c2) { f2.classList.add('bad'); return; } const salt = crypto.getRandomValues(new Uint8Array(16)); deriveKey(data.c1, salt).then(async (key) => { CRYPT = { key, salt }; await sealNow(); U.sheet = null; toast('All data är nu krypterad'); render(); }); return; }
+    if (t === 'encoff') { CRYPT = null; U.sheet = null; save(); toast('Krypteringen är avstängd'); render(); return; }
     U.sheet = null; save(); render();
   }
 });
-function importText(txt) { try { const o = JSON.parse(txt); if (!o || !Array.isArray(o.items)) throw 0; S = Object.assign(blank(), o); save(); toast('Kopian är inläst'); return true; } catch (er) { toast('Det där ser inte ut som en kopia från Ägo'); return false; } }
+function importText(txt) { try { const o = JSON.parse(txt); if (!o || !Array.isArray(o.items)) throw 0; S = Object.assign(blank(), o); save(); toast('Kopian är inläst'); return true; } catch (er) { toast('Det där ser inte ut som en kopia från Klarvy'); return false; } }
 let noteT = null;
 document.addEventListener('input', (e) => {
   const t = e.target;
   const fb = t.closest('.field.bad'); if (fb) fb.classList.remove('bad');
   if (t.dataset.bind === 'profile.name') { S.profile.name = t.value; save(); }
-  if (t.dataset.bindi === 'notes') { const it = getItem(U.item); it.notes = t.value; save(); clearTimeout(noteT); noteT = setTimeout(() => { const box = $('#notefound'); if (box) box.innerHTML = noteFound(it); side.innerHTML = vSide(); tabbar.innerHTML = vTabbar(); }, 350); }
+  if (t.dataset.bindi === 'notes') { const it = getItem(U.item); const hits = findSens(t.value); if (hits.length) { const pos = t.selectionStart; t.value = redact(t.value); try { t.setSelectionRange(pos, pos); } catch (er) {} toast(sensMsg(hits) + ' Det togs bort.'); } it.notes = t.value; save(); clearTimeout(noteT); noteT = setTimeout(() => { const box = $('#notefound'); if (box) box.innerHTML = noteFound(it); side.innerHTML = vSide(); tabbar.innerHTML = vTabbar(); }, 350); }
 });
 document.addEventListener('change', async (e) => {
   const t = e.target;
   if (t.id === 'n-area') { const box = $('#n-newarea'); if (box) box.hidden = t.value !== '__new'; }
-  if (t.dataset.photo !== undefined && t.files && t.files[0]) { U.scan.photo = await shrink(t.files[0]); render(); }
+  if (t.dataset.scanai !== undefined && U.scan) { U.scan.noAi = !t.checked; render(); return; }
+  if (t.dataset.photo2 !== undefined && t.files && t.files[0] && U.scan) { const sc = U.scan, full = await shrink(t.files[0], 1800, 0.85); sc.ocr = { state: 'running', progress: 0 }; render(); sc.ocrPromise = ocrImage(full, (p) => { sc.ocr.progress = p; }).then((tx) => { sc.text = (sc.text || '') + '\n\n--- Ny sida ---\n' + tx; sc.pages = (sc.pages || 1) + 1; sc.ocr.state = 'done'; if (U.scan === sc) render(); }, () => { sc.ocr.state = 'done'; toast('Kunde inte läsa sidan.'); if (U.scan === sc) render(); }); return; }
+  if (t.dataset.photo !== undefined && t.files && t.files[0]) { const sc = U.scan; sc.photo = await shrink(t.files[0]); sc.full = await shrink(t.files[0], 1800, 0.85); sc.text = ''; sc.guess = null; startOcr(sc); render(); }
   if (t.dataset.import !== undefined && t.files && t.files[0]) { const txt = await t.files[0].text(); if (importText(txt)) go('home'); }
 });
 
-if (DEMO && (!S.items.length || S.profile.name !== DEMO_NAME)) loadDemo();
+if (DEMO && !SEALED && (!S.items.length || S.profile.name !== DEMO_NAME || S.items.some((x) => x.cat === 'maskin' && x.area !== MACH_AREA))) loadDemo();
 render();
 if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (MIR) setTimeout(pollMirror, 200); else if (S.links && S.links.length) setTimeout(pushNow, 1500);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; if (MIR) pollMirror(); else queuePush(); });
 }
 </script>
 </body>

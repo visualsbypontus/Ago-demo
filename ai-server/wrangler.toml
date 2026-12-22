@@ -1,0 +1,21 @@
+name = "klarvy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://visualsbypontus.github.io"
+
+# Lagring för speglingen till datorn. Skapa med:  npx wrangler kv namespace create BOX
+[[kv_namespaces]]
+binding = "BOX"
+id = "BYT-MOT-ID-FRAN-KOMMANDOT-OVAN"
+
+# Spärr mot missbruk: högst 60 anrop per minut per IP.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
+
+# Hemligheter, aldrig här:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put PLUS_CODES      (t.ex. SKOG-4821,PAPPA-1958)
