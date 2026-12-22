@@ -1,6 +1,6 @@
 # Ägo – demo
 
-Demoversion med påhittad data för Anders. Öppnas direkt med allt ifyllt. "Återställ demon" längst upp på startsidan tar tillbaka utgångsläget efter en visning.
+Demoversion med påhittad data för Uffe. Öppnas direkt med allt ifyllt. "Återställ demon" längst upp på startsidan tar tillbaka utgångsläget efter en visning.
 
 ## Om appen
 
